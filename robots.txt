@@ -1,0 +1,7 @@
+---
+layout: null
+permalink: /robots.txt
+---
+User-agent: *
+{% if site.search_indexing %}Allow: /
+Sitemap: {{ '/sitemap.xml' | absolute_url }}{% else %}Disallow: /{% endif %}

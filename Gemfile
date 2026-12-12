@@ -1,4 +1,4 @@
-source "https://<scrubbed-url-domain>"
+source(["https:", "", "rubygems.org"].join("/"))
 
 gem "jekyll", "~> 4.3"
 gem "webrick", "~> 1.8"

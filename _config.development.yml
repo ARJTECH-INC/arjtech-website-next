@@ -1,5 +1,5 @@
-url: "http://<scrubbed-url-domain>"
 baseurl: ""
 environment: development
 analytics_enabled: false
 search_indexing: false
+plugins: []

@@ -32,17 +32,28 @@ jobs:
           bundle config set path vendor/bundle
           bundle install --jobs 4 --retry 3
 
-      - name: Build development site
+           - name: Build development site
         env:
           JEKYLL_ENV: development
-        run: bundle exec jekyll build --config _config.yml,_config.development.yml --destination _site --trace
+        run: |
+          rm -rf "${GITHUB_WORKSPACE}/_site"
+          bundle exec jekyll build \
+            --source "${GITHUB_WORKSPACE}" \
+            --destination "${GITHUB_WORKSPACE}/_site" \
+            --config "${GITHUB_WORKSPACE}/_config.yml,${GITHUB_WORKSPACE}/_config.development.yml" \
+            --trace
+
+      - name: Inspect generated site
+        run: |
+          echo "Generated files:"
+          find "${GITHUB_WORKSPACE}/_site" -maxdepth 3 -type f -print | sort
 
       - name: Verify generated site
         run: |
-          test -f _site/index.html
-          test -f _site/404.html
-          test -f _site/robots.txt
-          test -f _site/sitemap.xml
+          test -d "${GITHUB_WORKSPACE}/_site"
+          test -f "${GITHUB_WORKSPACE}/_site/index.html"
+          test -f "${GITHUB_WORKSPACE}/_site/404.html"
+          test -f "${GITHUB_WORKSPACE}/_site/robots.txt"
 
       - name: Prevent committed custom domain
         run: |

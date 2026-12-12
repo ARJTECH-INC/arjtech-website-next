@@ -40,8 +40,7 @@ jobs:
           bundle exec jekyll build \
             --source "${GITHUB_WORKSPACE}" \
             --destination "${GITHUB_WORKSPACE}/_site" \
-            --config 
-"${GITHUB_WORKSPACE}/_config.yml,${GITHUB_WORKSPACE}/_config.development.yml" \
+            --config "${GITHUB_WORKSPACE}/_config.yml,${GITHUB_WORKSPACE}/_config.development.yml" \
             --trace
 
       - name: Inspect generated site

@@ -1,0 +1,80 @@
+name: Validate pull request
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Install dependencies
+        run: |
+          gem install bundler
+          bundle config set path vendor/bundle
+          bundle install --jobs 4 --retry 3
+
+      - name: Build development site
+        env:
+          JEKYLL_ENV: development
+        run: |
+          rm -rf "${GITHUB_WORKSPACE}/_site"
+          bundle exec jekyll build \
+            --source "${GITHUB_WORKSPACE}" \
+            --destination "${GITHUB_WORKSPACE}/_site" \
+            --config "${GITHUB_WORKSPACE}/_config.yml,${GITHUB_WORKSPACE}/_config.development.yml" \
+            --trace
+
+      - name: Inspect generated site
+        run: |
+          echo "Generated files:"
+          find "${GITHUB_WORKSPACE}/_site" -maxdepth 3 -type f -print | sort
+
+      - name: Verify generated site
+        run: |
+          test -d "${GITHUB_WORKSPACE}/_site"
+          test -f "${GITHUB_WORKSPACE}/_site/index.html"
+          test -f "${GITHUB_WORKSPACE}/_site/404.html"
+          test -f "${GITHUB_WORKSPACE}/_site/robots.txt"
+
+      - name: Prevent committed custom domain
+        run: |
+          if [ -f CNAME ]; then
+            echo "CNAME must not be committed to the development repository."
+            exit 1
+          fi
+
+      - name: Check generated internal links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --offline
+            --root-dir "${{ github.workspace }}/_site"
+            "${{ github.workspace }}/_site/**/*.html"
+          fail: true
+
+      - name: Upload validated build
+        uses: actions/upload-artifact@v4
+        with:
+          name: arjtech-pr-site-${{ github.sha }}
+          path: _site
+          retention-days: 7

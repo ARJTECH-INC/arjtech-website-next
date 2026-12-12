@@ -1,4 +1,4 @@
-baseurl: ""
+baseurl: "/arjtech-website-next"
 environment: staging
 analytics_enabled: false
 search_indexing: false

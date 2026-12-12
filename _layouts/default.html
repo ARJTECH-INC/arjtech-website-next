@@ -6,7 +6,9 @@
   <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   {% unless page.indexable and site.search_indexing %}<meta name="robots" content="noindex, nofollow">{% endunless %}
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% if site.environment == "production" %}
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% endif %}
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>
 <body data-environment="{{ site.environment }}">

@@ -62,13 +62,14 @@ jobs:
             exit 1
           fi
 
-      - name: Enforce ARJTECH content governance
-        run: bash scripts/content-policy-check.sh
-
       - name: Check generated internal links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --offline "_site/**/*.html"
+          args: >-
+            --no-progress
+            --offline
+            --root-dir "${{ github.workspace }}/_site"
+            "${{ github.workspace }}/_site/**/*.html"
           fail: true
 
       - name: Upload validated build

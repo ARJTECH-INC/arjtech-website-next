@@ -32,7 +32,7 @@ jobs:
           bundle config set path vendor/bundle
           bundle install --jobs 4 --retry 3
 
-           - name: Build development site
+      - name: Build development site
         env:
           JEKYLL_ENV: development
         run: |
@@ -40,7 +40,8 @@ jobs:
           bundle exec jekyll build \
             --source "${GITHUB_WORKSPACE}" \
             --destination "${GITHUB_WORKSPACE}/_site" \
-            --config "${GITHUB_WORKSPACE}/_config.yml,${GITHUB_WORKSPACE}/_config.development.yml" \
+            --config 
+"${GITHUB_WORKSPACE}/_config.yml,${GITHUB_WORKSPACE}/_config.development.yml" \
             --trace
 
       - name: Inspect generated site

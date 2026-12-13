@@ -1,0 +1,67 @@
+name: Phase 1 release gate
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+  push:
+    branches:
+      - feature/phase-1-closeout
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase-1-release-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Run release-gate structure checks
+        run: bash scripts/release-gate.sh
+
+      - name: Run content-policy check
+        run: bash scripts/content-policy-check.sh
+
+      - name: Build production candidate
+        env:
+          JEKYLL_ENV: production
+        run: |
+          rm -rf _site
+          bundle exec jekyll build --config _config.yml,_config.production.yml --trace
+
+      - name: Verify generated release files
+        run: |
+          test -f _site/index.html
+          test -f _site/404.html
+          test -f _site/robots.txt
+
+      - name: Check generated internal links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --offline
+            --root-dir "${{ github.workspace }}/_site"
+            "${{ github.workspace }}/_site/**/*.html"
+          fail: true
+
+      - name: Upload release candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: arjtech-phase-1-release-${{ github.sha }}
+          path: _site
+          retention-days: 14

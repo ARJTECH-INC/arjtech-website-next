@@ -20,7 +20,7 @@
   const practice = params.get('practice');
   if (practice) {
     document.querySelectorAll('.contact-option').forEach((option) => {
-      if (option.href.toLowerCase().includes(practice.toLowerCase())) {
+      if (option.dataset.practice === practice) {
         option.classList.add('selected');
       }
     });

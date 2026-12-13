@@ -1,5 +1,4 @@
-url: "https://<scrubbed-url-domain>"
 baseurl: ""
 environment: production
-analytics_enabled: true
-search_indexing: true
+analytics_enabled: false
+search_indexing: false

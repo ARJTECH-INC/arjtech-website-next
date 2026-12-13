@@ -1,138 +1,109 @@
 # Phase 1 Technical Audit
 
-Status: In progress
+Status: **Complete for staging**
 
 Branch audited: `develop`
 
-Audit baseline: `7daad7529314327145690374dc8fea848bc418fd`
+Staging baseline: `bff0680e44070da5f03cb6220efde1ad88e602d1`
 
-Remediation branch: `feature/phase-1-audit-remediation`
+Closeout branch: `feature/phase-1-staging-closeout`
 
 ## Scope reviewed
 
 - Repository and branch structure
 - Jekyll configuration and environment separation
-- GitHub Actions validation and release controls
+- GitHub Actions validation, release controls and protected staging deployment
 - Shared layout, navigation, CSS and JavaScript
-- Homepage, contact, partners, privacy and 404 paths
-- Robots, sitemap, canonical and indexing behaviour
-- Release safety, accessibility and content governance
+- Homepage rendering at desktop and approximately 390 px mobile width
+- Keyboard navigation, skip link, focus visibility and mobile-menu behaviour
+- Homepage content, calls to action, credibility wording and partner-governance posture
+- Privacy, analytics and indexing posture for staging
 
-## Findings
+## Findings and disposition
 
 ### TA-001 — Dedicated closeout release gate
 
-**Severity:** High  
+**Status:** Remediated and validated
+
+The production-candidate workflow performs required-path checks, content-policy execution, Jekyll build, offline link validation and artifact upload.
+
+### TA-002 — Production public URL
+
+**Status:** Deferred production gate
+
+The public production origin is intentionally not activated as part of staging closeout. Configure and verify the approved origin, canonical URLs and sitemap before production authorization.
+
+### TA-003 — Privacy and analytics posture
+
+**Status:** Remediated for staging; production decision deferred
+
+Analytics and search indexing remain disabled. The staging privacy message reflects this posture. A final privacy notice and analytics approval are required before production activation.
+
+### TA-004 — Logo stored as a data URI
+
+**Status:** Accepted for staging; future maintenance improvement
+
+The logo renders clearly on desktop and mobile in the header and footer. Moving it to a versioned asset remains a maintainability improvement but is not a staging blocker.
+
+### TA-005 — Keyboard focus visibility
+
+**Status:** Remediated and manually verified
+
+The skip link becomes visible on focus, moves to the main-content region, and links and buttons display a visible focus indicator.
+
+### TA-006 — Mobile menu interaction
+
+**Status:** Remediated and manually verified
+
+At approximately 390 px, the menu opens and renders without observed overflow. Escape closes the menu and returns focus, and selecting a navigation link closes the menu and navigates successfully.
+
+### TA-007 — Consultation wording
+
 **Status:** Remediated
 
-The production-candidate workflow now performs the production build, required-path checks, content-policy execution, offline link validation and artifact upload.
+Calls to action now use `Request a Consultation`, aligning the wording with the email-based request workflow.
 
-### TA-002 — Production public URL is not configured
+### TA-008 — Homepage proof statement
 
-**Severity:** High  
-**Status:** Open  
-**Owner:** Release owner
+**Status:** Approved with qualification
 
-`_config.production.yml` enables production indexing but does not define `url`. The shared layout only emits canonical links in production, and `robots.txt` builds the sitemap location with `absolute_url`. Add the approved public origin before promotion to `main`, then verify canonical and sitemap URLs in the generated output.
+The `17+` statement remains accompanied by language explaining that experience statements refer to founder professional experience unless corporate work is specifically identified.
 
-### TA-003 — Privacy notice conflicts with production analytics posture
+### TA-009 — Partner wording
 
-**Severity:** High  
-**Status:** Open  
-**Owner:** Business owner
+**Status:** Approved for staging
 
-The production configuration sets `analytics_enabled: true`, while the privacy page says the final notice will be reviewed before analytics is enabled. Keep analytics disabled until the privacy notice and actual collection behaviour are approved, or publish the approved notice before enabling analytics.
+Current wording remains conservative and avoids unsupported formal program designations. Vendor logos and formal partner-status claims remain subject to separate authorization.
 
-### TA-004 — Logo remains embedded in configuration
+### TA-010 — Privacy metadata
 
-**Severity:** Medium  
-**Status:** Open  
-**Owner:** Web maintainer
+**Status:** Remediated
 
-The logo is stored as a large base64 data URI in `_config.yml`. Move the approved logo to a versioned file under `assets/` and reference that asset from the shared layout and metadata configuration.
+The privacy page has a page-specific description and states that analytics and production lead-capture features remain disabled pending approval.
 
-### TA-005 — Global keyboard focus treatment is incomplete
+### TA-011 — Responsive homepage
 
-**Severity:** High  
-**Status:** Open  
-**Owner:** Web maintainer
+**Status:** Manually verified
 
-The stylesheet provides a focused skip-link state but no explicit global `:focus-visible` treatment for navigation links, cards, buttons, contact options or the menu button. Add a consistent visible focus indicator and verify it against light and dark backgrounds.
+Desktop and approximately 390 px mobile views render without observed overlap or horizontal overflow. Practice cards, architecture content, business-productivity cards, credibility blocks, final call to action and footer stack appropriately.
 
-### TA-006 — Mobile menu interaction needs completion
+### TA-012 — Environment separation
 
-**Severity:** Medium  
-**Status:** Open  
-**Owner:** Web maintainer
+**Status:** Verified
 
-The menu button toggles the navigation and updates `aria-expanded`. The script does not close the menu with Escape, return focus to the button, or close the menu after a navigation selection. Add these behaviours and verify keyboard-only use at the mobile breakpoint.
+Development and staging remain non-indexed with analytics disabled. The staging environment banner is visible. Production activation remains separately gated.
 
-### TA-007 — Contact route is email-only
+## Staging release decision
 
-**Severity:** Medium  
-**Status:** Review required  
-**Owner:** Business owner
+**Phase 1 is complete for staging.**
 
-The homepage labels the primary action `Book a 20-Min Consult`, but the contact page offers `mailto:` actions rather than a booking workflow. Either change the label to accurately describe an email-based request or implement an approved scheduling path.
+Automated validation and rendered-site testing support the staging closeout decision. This decision does not authorize production launch.
 
-### TA-008 — Homepage proof statement requires source approval
+## Deferred production gates
 
-**Severity:** Medium  
-**Status:** Review required  
-**Owner:** Business owner
-
-The homepage publishes `17+ Years of enterprise infrastructure experience` and explains that experience statements refer to founder professional experience. Confirm the number and wording against approved corporate positioning before production publication.
-
-### TA-009 — Partner wording is appropriately guarded but requires final sign-off
-
-**Severity:** Medium  
-**Status:** Review required  
-**Owner:** Business owner
-
-The partners page avoids publishing unvalidated program designations and says formal relationship status will only be published after validation. Confirm every named ecosystem and any future logo or designation against the applicable authorization before launch.
-
-### TA-010 — Privacy page metadata is incomplete
-
-**Severity:** Low  
-**Status:** Open  
-**Owner:** Web maintainer
-
-The privacy page has a title but no page-specific description, so it falls back to the site-wide description. Add an accurate privacy-specific description when the final notice is written.
-
-### TA-011 — 404 path provides recovery
-
-**Severity:** Informational  
-**Status:** Verified in source
-
-The 404 page is non-indexable and provides a route back to the ARJTECH homepage. Rendered-host behaviour still needs verification after deployment.
-
-### TA-012 — Environment separation is coherent
-
-**Severity:** Informational  
-**Status:** Verified in source
-
-Development and staging disable analytics and indexing. Staging uses the repository base path. Production enables indexing and analytics, subject to TA-002 and TA-003.
-
-## Required release blockers
-
-The following findings must be resolved before promotion to `main`:
-
-- TA-002 — configure and validate the approved production origin
-- TA-003 — align privacy notice, collection behaviour and analytics setting
-- TA-005 — add and test visible keyboard focus treatment
-
-## Manual rendered-site verification still required
-
-- Keyboard traversal and visible focus at desktop and mobile widths
-- Escape and focus behaviour for the mobile menu
-- Colour contrast for text, controls and focused states
-- Heading order on all Phase 1 pages
-- Generated canonical, robots and sitemap URLs
-- Header, footer, cards, contact routes and 404 recovery
-- Logo clarity at supported viewport sizes
-
-## Release recommendation
-
-**Current decision: HOLD for production promotion.**
-
-The automated gates are healthy, but the open production-origin, privacy/analytics and keyboard-focus findings are release blockers. Continue remediation on `feature/phase-1-audit-remediation`, rerun the release gate, then complete rendered-site verification before opening a promotion pull request.
+1. Configure and approve the public production origin.
+2. Verify canonical and sitemap URLs on the final domain.
+3. Approve the final production privacy notice and data-handling posture.
+4. Approve and implement analytics before enabling it.
+5. Approve search indexing before enabling it.
+6. Perform final production-domain desktop, mobile, keyboard, contact and 404 smoke tests.

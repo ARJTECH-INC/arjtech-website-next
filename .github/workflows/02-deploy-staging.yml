@@ -47,7 +47,7 @@ jobs:
           User-agent: *
           Disallow: /
           EOF
-          echo "staging.arjtech.ca" > _site/CNAME
+          rm -f _site/CNAME
 
       - name: Enforce ARJTECH content governance
         run: bash scripts/content-policy-check.sh
@@ -56,7 +56,7 @@ jobs:
         run: |
           test -f _site/index.html
           grep -q "Disallow: /" _site/robots.txt
-          grep -q "staging.arjtech.ca" _site/CNAME
+          test ! -f _site/CNAME
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4

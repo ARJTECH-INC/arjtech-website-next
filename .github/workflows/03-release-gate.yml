@@ -33,15 +33,15 @@ jobs:
       - name: Run release-gate structure checks
         run: bash scripts/release-gate.sh
 
-      - name: Run content-policy check
-        run: bash scripts/content-policy-check.sh
-
       - name: Build production candidate
         env:
           JEKYLL_ENV: production
         run: |
           rm -rf _site
           bundle exec jekyll build --config _config.yml,_config.production.yml --trace
+
+      - name: Run content-policy check
+        run: bash scripts/content-policy-check.sh
 
       - name: Verify generated release files
         run: |

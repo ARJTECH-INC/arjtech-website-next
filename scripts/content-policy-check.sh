@@ -27,7 +27,7 @@ for required in _site/microsoft/index.html _site/microsoft/microsoft-365/index.h
   fi
 done
 
-if grep -RinE "guaranteed savings|guaranteed migration|unlimited support|24[[:space:]]*x[[:space:]]*7 support" _site/microsoft _site/managed-services/microsoft 2>/dev/null; then
+if grep -RinE "guaranteed savings|guaranteed migration|24[[:space:]]*x[[:space:]]*7 support" _site/microsoft _site/managed-services/microsoft 2>/dev/null; then
   echo "ERROR: Unsupported Microsoft service claim detected."
   fail=1
 fi

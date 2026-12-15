@@ -32,4 +32,9 @@ if grep -RinE "guaranteed savings|guaranteed migration|24[[:space:]]*x[[:space:]
   fail=1
 fi
 
+if grep -RinE "Fortinet (Select|Advanced|Expert) Partner|Fortinet.*(MSSP|speciali[sz]ation|certified partner)|Fortinet (Cloud Security|SD-WAN|SASE|Security Operations) Speciali[sz]ation" _site 2>/dev/null; then
+  echo "ERROR: Unsupported Fortinet tier, MSSP, certification or specialization claim detected."
+  fail=1
+fi
+
 exit "$fail"

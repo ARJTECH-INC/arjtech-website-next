@@ -37,4 +37,9 @@ if grep -RinE "Fortinet (Select|Advanced|Expert) Partner|Fortinet (MSSP|Certifie
   fail=1
 fi
 
+if grep -RinE "Ingram[[:space:]]*Micro|PAX8|Pax8" _site 2>/dev/null; then
+  echo "ERROR: Internal distributor or channel ecosystem name is publicly exposed."
+  fail=1
+fi
+
 exit "$fail"

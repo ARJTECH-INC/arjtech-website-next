@@ -33,10 +33,16 @@
     refreshButton();
   }
   function initialize() {
-    if (location.origin !== allowedOrigin || !config.siteKey || !/^[A-Za-z0-9_-]{10,}$/.test(config.siteKey)) {
+    if (location.origin !== allowedOrigin) {
       button.disabled = true;
-      button.textContent = 'Submission setup in progress';
-      show('The consultation form is being prepared for staging. Submissions are not enabled yet.');
+      button.textContent = 'Submission unavailable';
+      show('This consultation form is available only on the approved ARJTECH staging website.', 'error');
+      return;
+    }
+    if (!config.siteKey || !/^[A-Za-z0-9_-]{10,}$/.test(config.siteKey)) {
+      button.disabled = true;
+      button.textContent = 'Security setup unavailable';
+      show('Security verification is not configured. Submissions are disabled.', 'error');
       return;
     }
     const script = document.createElement('script');
@@ -73,7 +79,6 @@
     show('Submitting your consultation request…');
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
-    let resetChallenge = true;
     try {
       const response = await fetch(endpoint, {method:'POST',mode:'cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal});
       let result;
@@ -99,7 +104,7 @@
     finally {
       clearTimeout(timeout);
       busy = false;
-      if (resetChallenge) resetTurnstile();
+      resetTurnstile();
       refreshButton();
     }
   });

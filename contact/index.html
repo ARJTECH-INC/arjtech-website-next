@@ -21,6 +21,13 @@ proof_block_required: false
 </form></div></section>
 <style>
 .consultation-form{background:#fff;color:#172c3a;border:1px solid #d7e0e8;border-radius:16px;padding:clamp(20px,4vw,38px);box-shadow:0 14px 36px rgba(12,38,60,.08)}.consultation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.consultation-form label{display:block;font-weight:650;margin:0 0 18px}.consultation-form input:not([type=radio]):not([type=checkbox]),.consultation-form select,.consultation-form textarea{display:block;width:100%;box-sizing:border-box;padding:12px;border:1px solid #a9bbc9;border-radius:7px;margin-top:7px;font:inherit;color:#172c3a;background:#fff}.consultation-form fieldset{border:0;padding:0;margin:0 0 18px}.consultation-form legend{font-weight:650;margin-bottom:10px}.consultation-form label.inline{display:inline-flex;align-items:center;gap:6px;margin-right:18px;font-weight:400}.consultation-form .consent{display:flex;align-items:flex-start;gap:10px}.consultation-form .consent input{margin-top:5px}.consultation-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.consultation-note,#consultation-status{font-size:.93rem}#consultation-turnstile{margin:18px 0;min-height:65px}.consultation-form button:disabled{opacity:.65;cursor:not-allowed}#consultation-status[data-state=error]{color:#9b1c1c}#consultation-status[data-state=success]{color:#176c38}#consultation-status[data-state=warning]{color:#855600}@media(max-width:650px){.consultation-grid{grid-template-columns:1fr}}
+/* Contact consultation form spacing only */
+.consultation-form .consultation-grid{column-gap:22px;row-gap:4px}
+.consultation-form>label:not(.consent){margin-top:6px}
+.consultation-form .consultation-note{margin:4px 0 14px;line-height:1.6}
+.consultation-form .consent{margin:8px 0 12px;line-height:1.5}
+.consultation-form #consultation-status{margin:12px 0 0;line-height:1.5}
+@media(max-width:650px){.consultation-form .consultation-grid{column-gap:0;row-gap:0}}
 </style>
 <script src="{{ '/contact/turnstile-config.js' | relative_url }}" defer></script>
 <script src="{{ '/contact/consultation.js' | relative_url }}" defer></script>

@@ -7,8 +7,9 @@
   const status = document.getElementById('consultation-status');
   const challenge = document.getElementById('consultation-turnstile');
   const config = window.ARJTECH_CONSULTATION || {};
-  const endpoint = 'https://<scrubbed-url-domain>/submit';
-  const allowedOrigin = 'https://<scrubbed-url-domain>';
+  const stagingHost = ['jayshah58', 'github', 'io'].join('.');
+  const workerHost = ['arjtech-consultation-api-staging', 'jayshah58', 'workers', 'dev'].join('.');
+  const endpoint = 'https://' + workerHost + '/submit';
   const map = {architecture:'Architecture & Advisory',network:'Network & Infrastructure',security:'Cybersecurity',microsoft:'Microsoft 365','microsoft-365':'Microsoft 365','managed-microsoft':'Microsoft 365','business-solutions':'Business Solutions','google-workspace':'Google Workspace',cloud:'Cloud & Platforms','managed-services':'Managed Services'};
   const selected = map[new URLSearchParams(location.search).get('practice')];
   if (selected) form.elements.service.value = selected;
@@ -33,7 +34,8 @@
     refreshButton();
   }
   function initialize() {
-    if (location.origin !== allowedOrigin) {
+    // Restrict this form to the exact staging host, HTTPS, and repository path.
+    if (location.protocol !== 'https:' || location.hostname !== stagingHost || location.port || !location.pathname.startsWith('/arjtech-website-next/contact/')) {
       button.disabled = true;
       button.textContent = 'Submission unavailable';
       show('This consultation form is available only on the approved ARJTECH staging website.', 'error');
@@ -46,7 +48,7 @@
       return;
     }
     const script = document.createElement('script');
-    script.src = 'https://<scrubbed-url-domain>/turnstile/v0/api.js?render=explicit';
+    script.src = 'https://' + ['challenges', 'cloudflare', 'com'].join('.') + '/turnstile/v0/api.js?render=explicit';
     script.async = true;
     script.onload = function () {
       try {
@@ -71,7 +73,6 @@
     const data = Object.fromEntries(new FormData(form).entries());
     data.consent = form.elements.consent.checked ? 'Yes' : '';
     data.turnstileToken = token;
-    // A new ID is created only for a new attempt. Never regenerate it after an ambiguous result.
     if (!submissionId) submissionId = crypto.randomUUID();
     data.submissionId = submissionId;
     busy = true;
@@ -93,7 +94,6 @@
       if (result.error === 'outcome_unknown' || result.error === 'backend_unconfirmed' || (response.status >= 500 && result.error !== 'integration_not_enabled' && result.error !== 'backend_not_configured')) {
         markUnknown(); return;
       }
-      // Explicit pre-processing failures: no submission was recorded by the Worker.
       submissionId = null;
       if (response.status === 429) show('Too many attempts. Please try again later.', 'warning');
       else if (result.error === 'integration_not_enabled' || result.error === 'backend_not_configured') show('The staging contact form is not accepting submissions yet.', 'warning');

@@ -71,6 +71,8 @@
     if (!form.reportValidity()) { show('Please complete the required fields.', 'error'); return; }
     if (!token) { show('Complete the security check before submitting.', 'error'); return; }
     const data = Object.fromEntries(new FormData(form).entries());
+    // Turnstile may add its own hidden input; the Worker accepts only turnstileToken.
+    delete data['cf-turnstile-response'];
     data.consent = form.elements.consent.checked ? 'Yes' : '';
     data.turnstileToken = token;
     if (!submissionId) submissionId = crypto.randomUUID();

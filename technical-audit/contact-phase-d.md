@@ -1,14 +1,16 @@
-# Phase D: Contact form integration status
+# Phase D Contact page correction review
 
-Branch: feature/contact-consultation-form; PR #37 remains Draft.
+PR #37 must remain Draft. Production, main, develop and Cloudflare forwarding must remain unchanged (`ENABLE_FORWARDING=false`).
 
-Implemented: browser-side form validation, service preselection, Turnstile explicit rendering, honeypot, Worker POST with readable JSON, success/partial/error handling, generated UUID and basic duplicate-submit protection, timeout/unknown-result warning, responsive UI.
+High-priority frontend fixes:
+- No form input/change event clears a pending submission ID.
+- The UI locks the form on timeout, unreadable response, backend_unconfirmed, outcome_unknown or other unclassified failure. It tells the visitor not to retry blindly.
+- Only matching submissionId with recorded:true and HTTP 200/202 shows a recorded confirmation.
+- Explicit pre-processing errors (Turnstile, validation, rate limit, forwarding disabled) have distinct user-facing messages.
+- Turnstile token is reset after each attempt; no token or secret is logged.
 
-Safety gate: `contact/turnstile-config.js` has an empty public siteKey. The submit button remains disabled until the approved public staging Turnstile site key is added. Never put the Turnstile secret or Apps Script shared secret in GitHub.
-
-Worker endpoint: https://<scrubbed-url-domain>/submit
-Worker forwarding currently disabled. Do not enable in production or promote PR until staging browser end-to-end validation.
-
-Remaining: add approved public site key; confirm privacy policy URL; test Jekyll build, browser console, keyboard/mobile, invalid token, rate limiting, 503, success/partial/unknown responses; verify no duplicate records on retry; review and only then enable controlled staging forwarding.
-
-Known limitation: The Worker currently treats a matching submission ID as a duplicate without comparing payload content. The browser preserves an ID for an unchanged retry, but payload-binding protection should be added server-side before public launch. A network timeout may have recorded the request; the UI instructs users not to blindly retry.
+Remaining before merging:
+- Test browser behavior with real staging hostname and Cloudflare forwarding false, then controlled synthetic forwarding test.
+- Review response status semantics and ensure Worker binds submission IDs to payloads to prevent replay with changed data.
+- Verify privacy, mobile, accessibility, keyboard focus, screen-reader status and CI checks.
+- Do not publish or merge solely on the strength of CI success.

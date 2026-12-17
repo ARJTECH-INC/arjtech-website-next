@@ -1,4 +1,3 @@
 /* Public Turnstile SITE key only. Never place the secret key here.
-   Intentionally empty until ARJTECH supplies the approved staging widget site key.
-   The form stays disabled while empty. */
-window.ARJTECH_CONSULTATION = Object.freeze({ siteKey: '' });
+   Staging-only widget configuration. Cloudflare forwarding remains disabled. */
+window.ARJTECH_CONSULTATION = Object.freeze({ siteKey: '0x4AAAAAAGzDJoZ68LoXJ5yT' });

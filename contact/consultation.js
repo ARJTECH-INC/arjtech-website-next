@@ -1,4 +1,4 @@
-/* ARJTECH W10: environment-isolated consultation frontend. No secrets in browser code. */
+/* ARJTECH W12: environment-isolated consultation frontend. No secrets in browser code. */
 (function () {
   'use strict';
   const form = document.getElementById('consultation-form');
@@ -17,10 +17,12 @@
   const isStaging = validScheme && validPath && location.hostname === stagingHost;
   const isProduction = validScheme && validPath && productionHosts.includes(location.hostname);
   const active = (isStaging && STAGING_SUBMISSIONS_ENABLED) || (isProduction && PRODUCTION_SUBMISSIONS_ENABLED);
-  // Build the staging Worker hostname without the URL-redaction placeholder.
-  const stagingWorkerHost = ['arjtech-consultation-api-staging', 'jayshah58', 'workers', 'dev'].join('.');
-  const endpoint = isStaging ? 'https://' + stagingWorkerHost + '/submit' : 'https://<scrubbed-url-domain>/submit';
-  // Production public Turnstile site key is deliberately deferred.
+  const workerSuffix = ['jayshah58', 'workers', 'dev'].join('.');
+  const stagingWorkerHost = 'arjtech-consultation-api-staging.' + workerSuffix;
+  const productionWorkerHost = 'arjtech-consultation-api-production.' + workerSuffix;
+  // Public production endpoint is prepared but not routed/enabled; no submissions may use it yet.
+  const endpoint = isStaging ? 'https://' + stagingWorkerHost + '/submit' : isProduction ? 'https://' + productionWorkerHost + '/submit' : '';
+  // Production public Turnstile site key is deliberately deferred until validated.
   const siteKey = isStaging ? config.siteKey : '';
   const map = {architecture:'Architecture & Advisory',network:'Network & Infrastructure',security:'Cybersecurity',microsoft:'Microsoft 365','microsoft-365':'Microsoft 365','managed-microsoft':'Microsoft 365','business-solutions':'Business Solutions','google-workspace':'Google Workspace',cloud:'Cloud & Platforms','managed-services':'Managed Services'};
   const selected = map[new URLSearchParams(location.search).get('practice')];
@@ -41,7 +43,6 @@
       show('Security verification is not configured. Submissions are disabled.', 'error'); return;
     }
     const script = document.createElement('script');
-    // Assemble the trusted Cloudflare host explicitly so no URL-rewriting placeholder is deployed.
     script.src = 'https://' + ['challenges', 'cloudflare', 'com'].join('.') + '/turnstile/v0/api.js?render=explicit';
     script.async = true;
     script.onload = function () {

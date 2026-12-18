@@ -1,4 +1,4 @@
-/* ARJTECH Phase D: staged consultation UI. Never put secrets in browser code. */
+/* ARJTECH W10: environment-isolated consultation frontend. No secrets in browser code. */
 (function () {
   'use strict';
   const form = document.getElementById('consultation-form');
@@ -7,54 +7,42 @@
   const status = document.getElementById('consultation-status');
   const challenge = document.getElementById('consultation-turnstile');
   const config = window.ARJTECH_CONSULTATION || {};
-  const stagingHost = ['jayshah58', 'github', 'io'].join('.');
-  const workerHost = ['arjtech-consultation-api-staging', 'jayshah58', 'workers', 'dev'].join('.');
-  const endpoint = 'https://' + workerHost + '/submit';
+  const stagingHost = 'jayshah58.github.io';
+  const stagingPath = '/arjtech-website-next/contact/';
+  const productionHosts = ['www.arjtech.ca', 'arjtech.ca'];
+  // W10 production activation requires a reviewed follow-up change. Never derive it from URL parameters or storage.
+  const PRODUCTION_SUBMISSIONS_ENABLED = false;
+  const isStaging = location.protocol === 'https:' && !location.port && location.hostname === stagingHost && location.pathname.startsWith(stagingPath);
+  const isProduction = location.protocol === 'https:' && !location.port && productionHosts.includes(location.hostname) && /^\/contact\/?$/.test(location.pathname);
+  const active = isStaging || (isProduction && PRODUCTION_SUBMISSIONS_ENABLED);
+  const endpoint = isStaging ? 'https://<scrubbed-url-domain>/submit' : 'https://<scrubbed-url-domain>/submit';
+  // The production public Turnstile site key will be inserted only in a separately reviewed activation change.
+  const siteKey = isStaging ? config.siteKey : '';
   const map = {architecture:'Architecture & Advisory',network:'Network & Infrastructure',security:'Cybersecurity',microsoft:'Microsoft 365','microsoft-365':'Microsoft 365','managed-microsoft':'Microsoft 365','business-solutions':'Business Solutions','google-workspace':'Google Workspace',cloud:'Cloud & Platforms','managed-services':'Managed Services'};
   const selected = map[new URLSearchParams(location.search).get('practice')];
   if (selected) form.elements.service.value = selected;
-  let widgetId = null;
-  let token = '';
-  let busy = false;
-  let outcomeUnknown = false;
-  let submissionId = null;
+  let widgetId = null, token = '', busy = false, outcomeUnknown = false, submissionId = null;
   function show(text, state) { status.textContent = text; status.dataset.state = state || 'info'; }
-  function refreshButton() {
-    button.disabled = busy || outcomeUnknown || !token;
-    button.textContent = busy ? 'Sending request…' : outcomeUnknown ? 'Submission status unconfirmed' : 'Send consultation request';
-  }
-  function resetTurnstile() {
-    token = '';
-    if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
-    refreshButton();
-  }
-  function markUnknown() {
-    outcomeUnknown = true;
-    show('We cannot confirm whether your request was received. To avoid a duplicate, do not submit again. Please contact ARJTECH directly for assistance.', 'warning');
-    refreshButton();
-  }
+  function refreshButton() { button.disabled = !active || busy || outcomeUnknown || !token; button.textContent = busy ? 'Sending request…' : outcomeUnknown ? 'Submission status unconfirmed' : 'Send consultation request'; }
+  function resetTurnstile() { token = ''; if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId); refreshButton(); }
+  function markUnknown() { outcomeUnknown = true; show('We cannot confirm whether your request was received. To avoid a duplicate, do not submit again. Please contact ARJTECH directly for assistance.', 'warning'); refreshButton(); }
   function initialize() {
-    // Restrict this form to the exact staging host, HTTPS, and repository path.
-    if (location.protocol !== 'https:' || location.hostname !== stagingHost || location.port || !location.pathname.startsWith('/arjtech-website-next/contact/')) {
-      button.disabled = true;
-      button.textContent = 'Submission unavailable';
-      show('This consultation form is available only on the approved ARJTECH staging website.', 'error');
+    if (!active) {
+      button.disabled = true; button.textContent = 'Submission unavailable';
+      show(isProduction ? 'The consultation form is being prepared. Submissions are not enabled yet.' : 'This consultation form is not enabled on this website.', 'warning');
       return;
     }
-    if (!config.siteKey || !/^[A-Za-z0-9_-]{10,}$/.test(config.siteKey)) {
-      button.disabled = true;
-      button.textContent = 'Security setup unavailable';
-      show('Security verification is not configured. Submissions are disabled.', 'error');
-      return;
+    if (!siteKey || !/^[A-Za-z0-9_-]{10,}$/.test(siteKey)) {
+      button.disabled = true; button.textContent = 'Security setup unavailable';
+      show('Security verification is not configured. Submissions are disabled.', 'error'); return;
     }
     const script = document.createElement('script');
-    script.src = 'https://' + ['challenges', 'cloudflare', 'com'].join('.') + '/turnstile/v0/api.js?render=explicit';
+    script.src = 'https://<scrubbed-url-domain>/turnstile/v0/api.js?render=explicit';
     script.async = true;
     script.onload = function () {
       try {
         widgetId = window.turnstile.render(challenge, {
-          sitekey: config.siteKey,
-          theme: 'auto',
+          sitekey: siteKey, theme: 'auto',
           callback: function (value) { token = value; refreshButton(); if (!outcomeUnknown) show('Security check complete. You can submit your request.'); },
           'expired-callback': function () { token = ''; refreshButton(); if (!outcomeUnknown) show('Security check expired. Complete it again before submitting.', 'warning'); },
           'error-callback': function () { token = ''; refreshButton(); if (!outcomeUnknown) show('Security verification is unavailable. Refresh the page and try again.', 'error'); return true; }
@@ -67,19 +55,16 @@
   }
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
-    if (busy || outcomeUnknown) return;
+    if (!active || busy || outcomeUnknown) return;
     if (!form.reportValidity()) { show('Please complete the required fields.', 'error'); return; }
     if (!token) { show('Complete the security check before submitting.', 'error'); return; }
     const data = Object.fromEntries(new FormData(form).entries());
-    // Turnstile may add its own hidden input; the Worker accepts only turnstileToken.
     delete data['cf-turnstile-response'];
     data.consent = form.elements.consent.checked ? 'Yes' : '';
     data.turnstileToken = token;
     if (!submissionId) submissionId = crypto.randomUUID();
     data.submissionId = submissionId;
-    busy = true;
-    refreshButton();
-    show('Submitting your consultation request…');
+    busy = true; refreshButton(); show('Submitting your consultation request…');
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {
@@ -88,27 +73,17 @@
       try { result = await response.json(); } catch (_) { markUnknown(); return; }
       if (result.recorded === true && result.submissionId === submissionId && (response.status === 200 || response.status === 202)) {
         show(response.status === 200 && result.result === 'ok' ? 'Thank you! Your request has been received. We will be in touch shortly.' : 'Your request has been recorded. Our team will review any notification issue and follow up.', 'success');
-        form.reset();
-        submissionId = null;
-        outcomeUnknown = false;
-        return;
+        form.reset(); submissionId = null; outcomeUnknown = false; return;
       }
-      if (result.error === 'outcome_unknown' || result.error === 'backend_unconfirmed' || (response.status >= 500 && result.error !== 'integration_not_enabled' && result.error !== 'backend_not_configured')) {
-        markUnknown(); return;
-      }
+      if (result.error === 'outcome_unknown' || result.error === 'backend_unconfirmed' || (response.status >= 500 && result.error !== 'integration_not_enabled' && result.error !== 'backend_not_configured')) { markUnknown(); return; }
       submissionId = null;
       if (response.status === 429) show('Too many attempts. Please try again later.', 'warning');
-      else if (result.error === 'integration_not_enabled' || result.error === 'backend_not_configured') show('The staging contact form is not accepting submissions yet.', 'warning');
+      else if (result.error === 'integration_not_enabled' || result.error === 'backend_not_configured') show('The consultation form is not accepting submissions yet.', 'warning');
       else if (result.error === 'turnstile_rejected' || result.error === 'turnstile_required') show('Security verification failed. Please complete a new check.', 'error');
       else if (result.error === 'validation_failed') show('Please review your information and try again.', 'error');
       else { markUnknown(); return; }
     } catch (_) { markUnknown(); }
-    finally {
-      clearTimeout(timeout);
-      busy = false;
-      resetTurnstile();
-      refreshButton();
-    }
+    finally { clearTimeout(timeout); busy = false; resetTurnstile(); refreshButton(); }
   });
   initialize();
 })();

@@ -39,7 +39,8 @@
       show('Security verification is not configured. Submissions are disabled.', 'error'); return;
     }
     const script = document.createElement('script');
-    script.src = 'https://<scrubbed-url-domain>/turnstile/v0/api.js?render=explicit';
+    // Assemble the trusted Cloudflare host explicitly so no URL-rewriting placeholder is deployed.
+    script.src = 'https://' + ['challenges', 'cloudflare', 'com'].join('.') + '/turnstile/v0/api.js?render=explicit';
     script.async = true;
     script.onload = function () {
       try {

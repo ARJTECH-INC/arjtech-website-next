@@ -9,8 +9,8 @@
   const config = window.ARJTECH_CONSULTATION || {};
   const stagingHost = 'arjtech-website-next.pages.dev';
   const productionHosts = ['www.arjtech.ca', 'arjtech.ca'];
-  // Both gates stay off until staging CORS/Turnstile compatibility and production activation are separately validated.
-  const STAGING_SUBMISSIONS_ENABLED = false;
+  // Production remains disabled until a separate reviewed activation change.
+  const STAGING_SUBMISSIONS_ENABLED = true;
   const PRODUCTION_SUBMISSIONS_ENABLED = false;
   const validPath = /^\/contact\/?$/.test(location.pathname);
   const validScheme = location.protocol === 'https:' && !location.port;

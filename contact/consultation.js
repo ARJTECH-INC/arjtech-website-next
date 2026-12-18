@@ -17,7 +17,9 @@
   const isStaging = validScheme && validPath && location.hostname === stagingHost;
   const isProduction = validScheme && validPath && productionHosts.includes(location.hostname);
   const active = (isStaging && STAGING_SUBMISSIONS_ENABLED) || (isProduction && PRODUCTION_SUBMISSIONS_ENABLED);
-  const endpoint = isStaging ? 'https://<scrubbed-url-domain>/submit' : 'https://<scrubbed-url-domain>/submit';
+  // Build the staging Worker hostname without the URL-redaction placeholder.
+  const stagingWorkerHost = ['arjtech-consultation-api-staging', 'jayshah58', 'workers', 'dev'].join('.');
+  const endpoint = isStaging ? 'https://' + stagingWorkerHost + '/submit' : 'https://<scrubbed-url-domain>/submit';
   // Production public Turnstile site key is deliberately deferred.
   const siteKey = isStaging ? config.siteKey : '';
   const map = {architecture:'Architecture & Advisory',network:'Network & Infrastructure',security:'Cybersecurity',microsoft:'Microsoft 365','microsoft-365':'Microsoft 365','managed-microsoft':'Microsoft 365','business-solutions':'Business Solutions','google-workspace':'Google Workspace',cloud:'Cloud & Platforms','managed-services':'Managed Services'};

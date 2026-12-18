@@ -7,16 +7,18 @@
   const status = document.getElementById('consultation-status');
   const challenge = document.getElementById('consultation-turnstile');
   const config = window.ARJTECH_CONSULTATION || {};
-  const stagingHost = 'jayshah58.github.io';
-  const stagingPath = '/arjtech-website-next/contact/';
+  const stagingHost = 'arjtech-website-next.pages.dev';
   const productionHosts = ['www.arjtech.ca', 'arjtech.ca'];
-  // W10 production activation requires a reviewed follow-up change. Never derive it from URL parameters or storage.
+  // Both gates stay off until staging CORS/Turnstile compatibility and production activation are separately validated.
+  const STAGING_SUBMISSIONS_ENABLED = false;
   const PRODUCTION_SUBMISSIONS_ENABLED = false;
-  const isStaging = location.protocol === 'https:' && !location.port && location.hostname === stagingHost && location.pathname.startsWith(stagingPath);
-  const isProduction = location.protocol === 'https:' && !location.port && productionHosts.includes(location.hostname) && /^\/contact\/?$/.test(location.pathname);
-  const active = isStaging || (isProduction && PRODUCTION_SUBMISSIONS_ENABLED);
+  const validPath = /^\/contact\/?$/.test(location.pathname);
+  const validScheme = location.protocol === 'https:' && !location.port;
+  const isStaging = validScheme && validPath && location.hostname === stagingHost;
+  const isProduction = validScheme && validPath && productionHosts.includes(location.hostname);
+  const active = (isStaging && STAGING_SUBMISSIONS_ENABLED) || (isProduction && PRODUCTION_SUBMISSIONS_ENABLED);
   const endpoint = isStaging ? 'https://<scrubbed-url-domain>/submit' : 'https://<scrubbed-url-domain>/submit';
-  // The production public Turnstile site key will be inserted only in a separately reviewed activation change.
+  // Production public Turnstile site key is deliberately deferred.
   const siteKey = isStaging ? config.siteKey : '';
   const map = {architecture:'Architecture & Advisory',network:'Network & Infrastructure',security:'Cybersecurity',microsoft:'Microsoft 365','microsoft-365':'Microsoft 365','managed-microsoft':'Microsoft 365','business-solutions':'Business Solutions','google-workspace':'Google Workspace',cloud:'Cloud & Platforms','managed-services':'Managed Services'};
   const selected = map[new URLSearchParams(location.search).get('practice')];
@@ -29,7 +31,7 @@
   function initialize() {
     if (!active) {
       button.disabled = true; button.textContent = 'Submission unavailable';
-      show(isProduction ? 'The consultation form is being prepared. Submissions are not enabled yet.' : 'This consultation form is not enabled on this website.', 'warning');
+      show(isStaging ? 'Staging consultation submissions are paused while security settings are updated.' : isProduction ? 'The consultation form is being prepared. Submissions are not enabled yet.' : 'This consultation form is not enabled on this website.', 'warning');
       return;
     }
     if (!siteKey || !/^[A-Za-z0-9_-]{10,}$/.test(siteKey)) {

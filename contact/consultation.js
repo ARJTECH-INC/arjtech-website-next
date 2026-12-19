@@ -1,4 +1,4 @@
-/* ARJTECH W12: environment-isolated consultation frontend. No secrets in browser code. */
+/* ARJTECH W13: production WWW-only consultation frontend; staging and Pages default disabled. */
 (function () {
   'use strict';
   const form = document.getElementById('consultation-form');
@@ -8,10 +8,10 @@
   const challenge = document.getElementById('consultation-turnstile');
   const config = window.ARJTECH_CONSULTATION || {};
   const stagingHost = 'arjtech-website-next.pages.dev';
-  const productionHosts = ['www.arjtech.ca', 'arjtech.ca'];
-  // Production remains disabled until a separate reviewed activation change.
+  const productionHosts = ['www.arjtech.ca'];
+  // Only the canonical production WWW hostname may submit; Worker forwarding remains separately gated.
   const STAGING_SUBMISSIONS_ENABLED = false;
-  const PRODUCTION_SUBMISSIONS_ENABLED = false;
+  const PRODUCTION_SUBMISSIONS_ENABLED = true;
   const validPath = /^\/contact\/?$/.test(location.pathname);
   const validScheme = location.protocol === 'https:' && !location.port;
   const isStaging = validScheme && validPath && location.hostname === stagingHost;
@@ -20,10 +20,9 @@
   const workerSuffix = ['jayshah58', 'workers', 'dev'].join('.');
   const stagingWorkerHost = 'arjtech-consultation-api-staging.' + workerSuffix;
   const productionWorkerHost = 'arjtech-consultation-api-production.' + workerSuffix;
-  // Public production endpoint is prepared but not routed/enabled; no submissions may use it yet.
   const endpoint = isStaging ? 'https://' + stagingWorkerHost + '/submit' : isProduction ? 'https://' + productionWorkerHost + '/submit' : '';
-  // Production public Turnstile site key is deliberately deferred until validated.
-  const siteKey = isStaging ? config.siteKey : '';
+  // Public site key, not a secret. The production Worker validates the hostname and token server-side.
+  const siteKey = isProduction ? '0x4AAAAAAG2NsbInUi9FVaBD' : isStaging ? config.siteKey : '';
   const map = {architecture:'Architecture & Advisory',network:'Network & Infrastructure',security:'Cybersecurity',microsoft:'Microsoft 365','microsoft-365':'Microsoft 365','managed-microsoft':'Microsoft 365','business-solutions':'Business Solutions','google-workspace':'Google Workspace',cloud:'Cloud & Platforms','managed-services':'Managed Services'};
   const selected = map[new URLSearchParams(location.search).get('practice')];
   if (selected) form.elements.service.value = selected;
@@ -35,7 +34,7 @@
   function initialize() {
     if (!active) {
       button.disabled = true; button.textContent = 'Submission unavailable';
-      show(isStaging ? 'Staging consultation submissions are paused while security settings are updated.' : isProduction ? 'The consultation form is being prepared. Submissions are not enabled yet.' : 'This consultation form is not enabled on this website.', 'warning');
+      show(isStaging ? 'This consultation form is not enabled on this website.' : 'This consultation form is not enabled on this website.', 'warning');
       return;
     }
     if (!siteKey || !/^[A-Za-z0-9_-]{10,}$/.test(siteKey)) {

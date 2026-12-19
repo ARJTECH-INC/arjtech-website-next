@@ -10,7 +10,7 @@
   const stagingHost = 'arjtech-website-next.pages.dev';
   const productionHosts = ['www.arjtech.ca', 'arjtech.ca'];
   // Production remains disabled until a separate reviewed activation change.
-  const STAGING_SUBMISSIONS_ENABLED = true;
+  const STAGING_SUBMISSIONS_ENABLED = false;
   const PRODUCTION_SUBMISSIONS_ENABLED = false;
   const validPath = /^\/contact\/?$/.test(location.pathname);
   const validScheme = location.protocol === 'https:' && !location.port;

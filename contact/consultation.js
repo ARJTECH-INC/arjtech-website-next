@@ -7,7 +7,7 @@
   const status = document.getElementById('consultation-status');
   const challenge = document.getElementById('consultation-turnstile');
   const config = window.ARJTECH_CONSULTATION || {};
-  const stagingHost = 'arjtech-website-next.pages.dev';
+  const stagingHost = 'arjtech-website-staging.pages.dev';
   const productionHosts = ['www.arjtech.ca', 'arjtech.ca'];
   // Production remains disabled until a separate reviewed activation change.
   const STAGING_SUBMISSIONS_ENABLED = true;

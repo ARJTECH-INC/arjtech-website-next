@@ -24,7 +24,8 @@
   // Public site key, not a secret. The production Worker validates the hostname and token server-side.
   const siteKey = isProduction ? '0x4AAAAAAG2NsbInUi9FVaBD' : isStaging ? config.siteKey : '';
   const map = {architecture:'Architecture & Advisory',network:'Network & Infrastructure',security:'Cybersecurity',microsoft:'Microsoft 365','microsoft-365':'Microsoft 365','managed-microsoft':'Microsoft 365','business-solutions':'Business Solutions','google-workspace':'Google Workspace',cloud:'Cloud & Platforms','managed-services':'Managed Services'};
-  const selected = map[new URLSearchParams(location.search).get('practice')];
+  const params = new URLSearchParams(location.search);
+  const selected = params.get('source') === 'workspace' ? 'Google Workspace' : map[params.get('practice')];
   if (selected) form.elements.service.value = selected;
   let widgetId = null, token = '', busy = false, outcomeUnknown = false, submissionId = null;
   function show(text, state) { status.textContent = text; status.dataset.state = state || 'info'; }

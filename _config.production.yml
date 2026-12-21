@@ -1,4 +1,4 @@
-url: "https://<scrubbed-url-domain>"
+url: "<scrubbed-url-domain>"
 baseurl: ""
 environment: production
 analytics_enabled: false

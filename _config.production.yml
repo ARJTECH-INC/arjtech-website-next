@@ -1,4 +1,4 @@
 baseurl: ""
 environment: production
 analytics_enabled: false
-search_indexing: false
+search_indexing: true

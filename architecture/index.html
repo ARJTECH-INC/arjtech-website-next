@@ -7,14 +7,56 @@ audience: enterprise-institutional
 owner: business-owner
 proof_block_required: false
 ---
-<header class="page-hero"><div class="wrap narrow"><p class="eyebrow">Advisory &amp; Infrastructure</p><h1>Architecture that gives technology decisions structure.</h1><p class="lead">ARJTECH helps organizations define secure, resilient and operable target states across networks, security, datacenters and hybrid cloud.</p><div class="actions"><a class="button" href="{{ '/contact/?practice=architecture' | relative_url }}">Book an Architecture Consult</a><a class="text-link" href="#capabilities">View capabilities ↓</a></div></div></header>
-<section id="capabilities" class="section"><div class="wrap"><p class="eyebrow">Capabilities</p><div class="section-heading"><h2>From current-state complexity to an actionable design.</h2><p>Engagements are shaped around the decision, transition or governance problem rather than a predetermined product.</p></div><div class="grid grid-3">
-<article class="card"><h3>Network Architecture</h3><p>Campus, datacenter, WAN, internet edge, routing, switching, wireless and resilient connectivity.</p><a class="text-link" href="{{ '/network-infrastructure/' | relative_url }}">Explore Network &amp; Infrastructure →</a></article>
-<article class="card"><h3>Security &amp; Zero Trust</h3><p>Segmentation, policy boundaries, secure access, perimeter architecture and target-state security patterns.</p><a class="text-link" href="{{ '/cybersecurity/' | relative_url }}">Explore Cybersecurity →</a></article>
-<article class="card"><h3>Cloud &amp; Hybrid Architecture</h3><p>Connectivity, platform integration, security controls and governance across on-premises and cloud environments.</p><a class="text-link" href="{{ '/cloud/' | relative_url }}">Explore Cloud &amp; Platforms →</a></article>
-<article class="card"><h3>Datacenter &amp; WAN Modernization</h3><p>Future-state designs that simplify operations, improve resilience and create a practical migration path.</p></article>
-<article class="card"><h3>Architecture Governance</h3><p>Principles, standards, decision records and roadmaps that keep implementation aligned with intent.</p></article>
-<article class="card"><h3>Documentation &amp; Transition</h3><p>HLDs, LLDs, implementation guidance, cutover planning and operationally useful handover material.</p></article>
-</div></div></section>
-<section class="section soft"><div class="wrap split"><div><p class="eyebrow">Engagement approach</p><h2>Deliberately senior. Deliberately practical.</h2><p>ARJTECH focuses on the architecture decisions that reduce delivery risk and help internal teams operate what gets built.</p></div><ol class="number-list"><li><span>01</span><div><strong>Understand</strong><p>Clarify business outcomes, constraints, risks and the current environment.</p></div></li><li><span>02</span><div><strong>Design</strong><p>Develop the target state, options, dependencies and transition path.</p></div></li><li><span>03</span><div><strong>Enable</strong><p>Provide the governance and documentation needed to implement and operate.</p></div></li></ol></div></section>
+<style>
+.arch-v2{--arch-ink:#0b2239;--arch-blue:#0878b9;--arch-muted:#526477;--arch-line:#dce5ee}
+.arch-v2 .arch-wrap{width:min(calc(100% - 36px),1120px);margin-inline:auto}
+.arch-v2 .arch-section{padding:36px 0;border-bottom:1px solid var(--arch-line)}
+.arch-v2 h2{margin:0 0 12px;line-height:1.2}.arch-v2 p{line-height:1.6}
+.arch-v2 .arch-intro{max-width:880px;margin-bottom:22px}
+.arch-v2 .arch-figure{margin:0;position:relative;width:100%;border-radius:12px;overflow:hidden;background:#0b2239}
+.arch-v2 .arch-figure img{display:block;width:100%;height:auto}
+.arch-v2 .arch-hotspot{position:absolute;border:2px solid transparent;border-radius:9px;display:block;background:transparent}
+.arch-v2 .arch-hotspot:hover,.arch-v2 .arch-hotspot:focus-visible{border-color:#7dd3fc;background:rgba(56,189,248,.14);outline:2px solid #fff;outline-offset:0}
+.arch-v2 .hs-network{left:28.7%;top:27.2%;width:20.7%;height:18.9%}
+.arch-v2 .hs-security{left:50.5%;top:27.2%;width:20.8%;height:18.9%}
+.arch-v2 .hs-cloud{left:28.7%;top:48%;width:20.7%;height:19.2%}
+.arch-v2 .hs-datacenter{left:50.5%;top:48%;width:20.8%;height:19.2%}
+.arch-v2 .hs-governance{left:28.7%;top:69.2%;width:20.7%;height:18.9%}
+.arch-v2 .hs-docs{left:50.5%;top:69.2%;width:20.8%;height:18.9%}
+.arch-v2 .arch-caption{color:var(--arch-muted);font-size:.88rem;margin:10px 0}
+.arch-v2 .arch-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+.arch-v2 .arch-links h3{font-size:1.1rem;margin:0 0 6px}.arch-v2 .arch-links p{margin:0 0 8px;color:var(--arch-muted)}
+.arch-v2 .arch-links a{font-weight:700;color:#07699f}
+.arch-v2 .arch-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.arch-v2 .arch-steps strong{display:block;color:var(--arch-blue);margin-bottom:7px}
+.arch-v2 .arch-steps p{margin:0;color:var(--arch-muted)}
+.arch-v2 .arch-outputs{margin-top:24px;padding-top:18px;border-top:1px solid var(--arch-line)}
+.arch-v2 .arch-expand{margin-top:10px;font:inherit;cursor:pointer;border:1px solid var(--arch-blue);color:#075b8c;background:#fff;padding:9px 15px;border-radius:7px;font-weight:600}
+.arch-v2 .arch-dialog{border:0;padding:15px;background:#071c30;color:#fff;max-width:98vw;max-height:94vh}
+.arch-v2 .arch-dialog::backdrop{background:rgba(2,8,23,.9)}
+.arch-v2 .arch-dialog img{display:block;width:100%;max-width:none;height:auto}
+.arch-v2 .arch-dialog .arch-view{max-height:78vh;overflow:auto}
+.arch-v2 .arch-dialog button{float:right;margin-bottom:10px;font:inherit;padding:7px 14px;cursor:pointer}
+@media(max-width:768px){.arch-v2 .arch-section{padding:28px 0}.arch-v2 .arch-links,.arch-v2 .arch-steps{grid-template-columns:1fr;gap:20px}.arch-v2 .arch-figure{overflow-x:auto}.arch-v2 .arch-figure img{min-width:760px}.arch-v2 .arch-figure .arch-hotspot{display:none}.arch-v2 .arch-dialog img{min-width:1000px}}
+</style>
+<header class="page-hero"><div class="wrap narrow"><p class="eyebrow">Advisory &amp; Infrastructure</p><h1>Architecture that gives technology decisions structure.</h1><p class="lead">ARJTECH helps organizations define secure, resilient and operable target states across networks, security, datacenters and hybrid cloud.</p><div class="actions"><a class="button" href="{{ '/contact/?practice=architecture' | relative_url }}">Book an Architecture Consult</a><a class="text-link" href="#capabilities">Explore services ↓</a></div></div></header>
+<div class="arch-v2">
+<section class="arch-section" id="capabilities"><div class="arch-wrap"><p class="eyebrow">Our architecture framework</p><h2>From complexity to actionable architecture.</h2><p class="arch-intro">ARJTECH helps organizations assess the current environment, consider architecture options and plan practical target states. Select a capability in the diagram or use the service links below to explore further.</p>
+<figure class="arch-figure"><img src="{{ '/assets/architecture-framework.webp' | relative_url }}" width="1649" height="928" alt="ARJTECH advisory framework: discovery and gap analysis inform network, cybersecurity, cloud, datacenter, governance and documentation architecture, leading to designs, migration roadmaps and operational handover." loading="eager" decoding="async">
+<a class="arch-hotspot hs-network" href="{{ '/network-infrastructure/' | relative_url }}" aria-label="Explore Network Architecture"></a>
+<a class="arch-hotspot hs-security" href="{{ '/cybersecurity/' | relative_url }}" aria-label="Explore Cybersecurity and Zero Trust"></a>
+<a class="arch-hotspot hs-cloud" href="{{ '/cloud/' | relative_url }}" aria-label="Explore Cloud and Hybrid Architecture"></a>
+<a class="arch-hotspot hs-datacenter" href="{{ '/network-infrastructure/' | relative_url }}" aria-label="Explore Datacenter and WAN Modernization"></a>
+<a class="arch-hotspot hs-governance" href="#approach" aria-label="Learn about architecture governance"></a>
+<a class="arch-hotspot hs-docs" href="#deliverables" aria-label="Learn about documentation and transition deliverables"></a>
+</figure><p class="arch-caption">Illustrative architecture framework. Deliverables and operational responsibilities depend on the agreed engagement scope. On smaller screens, scroll the diagram horizontally to explore its details.</p>
+<button class="arch-expand" type="button" id="arch-open">View larger diagram</button>
+<div class="arch-links" aria-label="Explore our advisory services"><div><h3>Network &amp; Infrastructure</h3><p>Campus, WAN, datacenter fabric, routing and resilient connectivity.</p><a href="{{ '/network-infrastructure/' | relative_url }}">Explore Network Architecture →</a></div><div><h3>Cybersecurity &amp; Security Architecture</h3><p>Zero Trust, segmentation, security boundaries and modernization.</p><a href="{{ '/cybersecurity/' | relative_url }}">Explore Cybersecurity →</a></div><div><h3>Cloud &amp; Hybrid Architecture</h3><p>Cloud platform integration, secure hybrid connectivity and governance.</p><a href="{{ '/cloud/' | relative_url }}">Explore Cloud Architecture →</a></div></div>
+</div></section>
+<section class="arch-section" id="approach"><div class="arch-wrap"><p class="eyebrow">How we work</p><h2>Assess → Consider → Transform</h2><div class="arch-steps"><div><strong>01 / ASSESS</strong><h3>Understand the environment</h3><p>Clarify business goals, current technology, dependencies, constraints and risks.</p></div><div><strong>02 / CONSIDER</strong><h3>Evaluate the options</h3><p>Compare target-state patterns and trade-offs against resilience, security, cost and operations.</p></div><div><strong>03 / TRANSFORM</strong><h3>Plan the next state</h3><p>Develop architecture decisions, implementation roadmaps and transition guidance.</p></div></div><div class="arch-outputs" id="deliverables"><h3>Practical architecture deliverables</h3><p>Depending on scope, engagements may include current-state assessments, architecture decision records, HLDs/LLDs, target-state diagrams, migration sequencing and operational handover documentation.</p></div></div></section>
+<dialog class="arch-dialog" id="arch-dialog" aria-label="Expanded ARJTECH architecture framework"><button type="button" id="arch-close">Close</button><div class="arch-view"><img src="{{ '/assets/architecture-framework.webp' | relative_url }}" alt="Expanded ARJTECH advisory and architecture framework"></div></dialog>
+</div>
 <section class="section cta-section"><div class="wrap cta-inner"><div><h2>Need an architecture decision, roadmap or second opinion?</h2><p>Book a short introductory consultation to identify the most useful next step.</p></div><a class="button button-light" href="{{ '/contact/?practice=architecture' | relative_url }}">Book an Architecture Consult</a></div></section>
+<script>
+(function(){const d=document.getElementById('arch-dialog'),o=document.getElementById('arch-open'),c=document.getElementById('arch-close');if(!d||!o||!c)return;o.addEventListener('click',()=>{if(typeof d.showModal==='function')d.showModal()});c.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})})();
+</script>

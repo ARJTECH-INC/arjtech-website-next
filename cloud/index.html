@@ -7,7 +7,67 @@ audience: enterprise-midmarket
 owner: cloud-technical-owner
 proof_block_required: false
 ---
-<header class="page-hero"><div class="wrap narrow"><p class="eyebrow">Cloud &amp; Platforms</p><h1>Cloud architecture without starting with the cloud vendor.</h1><p class="lead">ARJTECH helps organizations connect cloud decisions to networking, security, identity, resilience and governance across the wider enterprise environment.</p><div class="actions"><a class="button" href="{{ '/contact/?practice=cloud' | relative_url }}">Book a Cloud Consult</a></div></div></header>
-<section class="section"><div class="wrap"><p class="eyebrow">Platform paths</p><div class="section-heading"><h2>One architecture practice. Multiple platform options.</h2><p>Detailed Azure and GCP service pages are introduced when their commercial offer is ready; this hub establishes the architecture path.</p></div><div class="grid grid-3"><article class="card"><span class="card-kicker">Microsoft</span><h3>Azure</h3><p>Networking, hybrid connectivity, security architecture, platform integration and governance.</p></article><article class="card"><span class="card-kicker">Google</span><h3>Google Cloud</h3><p>Cloud architecture, connectivity and security planning kept distinct from Google Workspace.</p></article><article class="card"><span class="card-kicker">Vendor-neutral</span><h3>Hybrid &amp; Multi-Platform</h3><p>Architecture spanning on-premises infrastructure and cloud platforms, with emphasis on integration and control boundaries.</p></article></div></div></section>
-<section class="section soft"><div class="wrap split"><div><p class="eyebrow">Architecture focus</p><h2>Cloud is part of the enterprise environment, not an island.</h2><p>ARJTECH considers routing, DNS, identity, security boundaries, operational ownership and governance alongside platform architecture.</p></div><div class="check-panel"><h3>Typical focus areas</h3><ul class="check-list"><li>Hybrid connectivity and routing</li><li>Cloud network architecture</li><li>Security boundaries and segmentation</li><li>Resilience and dependency mapping</li><li>Architecture governance and documentation</li></ul></div></div></section>
-<section class="section cta-section"><div class="wrap cta-inner"><div><h2>Need to connect cloud strategy to the existing environment?</h2><p>Start with the workload, connectivity, security and governance requirements.</p></div><a class="button button-light" href="{{ '/contact/?practice=cloud' | relative_url }}">Book a Cloud Consult</a></div></section>
+<style>
+/* Cloud architecture page only */
+.cloud-v2{--ink:#0b2239;--blue:#0878b9;--muted:#526477;--line:#dce5ee}
+.cloud-v2 .cloud-wrap{width:min(calc(100% - 40px),1120px);margin-inline:auto}
+.cloud-v2 .cloud-section{padding:38px 0;border-bottom:1px solid var(--line)}
+.cloud-v2 h2{margin:0 0 14px;line-height:1.2}
+.cloud-v2 h3{margin:0 0 6px;font-size:1.12rem}
+.cloud-v2 p{line-height:1.6}
+.cloud-v2 .cloud-intro{max-width:900px;margin:0 0 24px}
+.cloud-v2 .cloud-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 42px}
+.cloud-v2 .cloud-areas p,.cloud-v2 .cloud-step p{margin:0;color:var(--muted)}
+.cloud-v2 .cloud-tabs{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}
+.cloud-v2 .cloud-tab{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:10px 15px}
+.cloud-v2 .cloud-tab[aria-selected="true"]{background:var(--blue);color:white;border-color:var(--blue)}
+.cloud-v2 .cloud-panel[hidden],.cloud-v2 .cloud-dialog[hidden]{display:none}
+.cloud-v2 figure{margin:0}
+.cloud-v2 figure img{display:block;width:100%;max-height:440px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:white}
+.cloud-v2 figcaption{margin:10px 0;color:var(--muted);font-size:.9rem}
+.cloud-v2 .cloud-open{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--blue);border-radius:7px;background:white;color:#075b8c;padding:9px 15px}
+.cloud-v2 .cloud-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.cloud-v2 .cloud-step strong{display:block;color:var(--blue);margin-bottom:7px}
+.cloud-v2 .cloud-outputs{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.cloud-v2 .cloud-dialog{position:fixed;inset:0;z-index:9999;background:rgba(5,18,32,.97);padding:16px;display:flex;flex-direction:column}
+.cloud-v2 .cloud-tools{display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px}
+.cloud-v2 .cloud-tools button{font:inherit;font-weight:600;border:0;border-radius:6px;background:white;color:var(--ink);padding:8px 14px;cursor:pointer}
+.cloud-v2 .cloud-scroll{overflow:auto;flex:1;min-height:0}
+.cloud-v2 .cloud-full{display:block;width:100%;height:auto;max-width:none}
+.cloud-v2 .cloud-full.zoomed{width:200%}
+.cloud-v2 button:focus-visible{outline:3px solid #ffbf47;outline-offset:3px}
+@media(max-width:768px){.cloud-v2 .cloud-wrap{width:min(calc(100% - 32px),1120px)}.cloud-v2 .cloud-section{padding:28px 0}.cloud-v2 .cloud-areas,.cloud-v2 .cloud-steps{grid-template-columns:1fr;gap:20px}.cloud-v2 .cloud-tabs{flex-direction:column}.cloud-v2 .cloud-tab{text-align:left}.cloud-v2 figure img{max-height:300px}.cloud-v2 .cloud-full.zoomed{width:280%}}
+</style>
+<header class="page-hero"><div class="wrap narrow"><p class="eyebrow">Cloud &amp; Platforms</p><h1>Cloud architecture without starting with the cloud vendor.</h1><p class="lead">ARJTECH helps organizations connect cloud decisions to networking, security, identity, resilience and governance across the wider enterprise environment.</p><div class="actions"><a class="button" href="{{ '/contact/?practice=cloud' | relative_url }}">Book a Cloud Consult</a><a class="text-link" href="#cloud-capabilities">Explore capabilities ↓</a></div></div></header>
+<div class="cloud-v2">
+<section class="cloud-section" id="cloud-capabilities"><div class="cloud-wrap"><p class="eyebrow">What we help you solve</p><h2>Cloud and hybrid architecture built around your environment.</h2><p class="cloud-intro">ARJTECH helps organizations assess cloud readiness, design secure connectivity and develop practical architectures for Azure, Google Cloud and hybrid environments. Recommendations account for existing infrastructure, business needs and operational ownership.</p><div class="cloud-areas"><div><h3>Azure Architecture</h3><p>Landing-zone considerations, virtual networks, hybrid connectivity, identity, security boundaries and governance.</p></div><div><h3>Google Cloud Architecture</h3><p>VPC design, cloud connectivity, IAM, security controls and operating-model considerations.</p></div><div><h3>Hybrid &amp; Multi-Cloud</h3><p>On-premises integration, VPN and dedicated connectivity options, DNS, routing, workload placement and resilience.</p></div><div><h3>Cloud Governance &amp; Modernization</h3><p>Architecture standards, observability, cost considerations, migration dependencies and operational handover.</p></div></div></div></section>
+<section class="cloud-section" aria-labelledby="cloud-explore"><div class="cloud-wrap"><p class="eyebrow">Illustrative architecture</p><h2 id="cloud-explore">Explore Cloud &amp; Hybrid Architecture</h2><p class="cloud-intro">Select an architecture model to explore how networking, workloads, identity, security and governance fit together. The diagrams are conceptual, not customer deployments or a promise of managed services.</p>
+<div class="cloud-tabs" role="tablist" aria-label="Cloud architecture models">
+<button class="cloud-tab" type="button" role="tab" id="ct0" aria-controls="cp0" aria-selected="true" tabindex="0">Hybrid Connectivity</button>
+<button class="cloud-tab" type="button" role="tab" id="ct1" aria-controls="cp1" aria-selected="false" tabindex="-1">Microsoft Azure</button>
+<button class="cloud-tab" type="button" role="tab" id="ct2" aria-controls="cp2" aria-selected="false" tabindex="-1">Google Cloud</button>
+<button class="cloud-tab" type="button" role="tab" id="ct3" aria-controls="cp3" aria-selected="false" tabindex="-1">Hybrid &amp; Multi-Cloud</button>
+</div>
+<div class="cloud-panel" role="tabpanel" id="cp0" aria-labelledby="ct0"><figure><img src="{{ '/assets/cloud-hybrid-connectivity.webp' | relative_url }}" alt="Conceptual hybrid enterprise architecture connecting on-premises infrastructure to secure cloud networks and workloads." width="2048" height="1152" loading="lazy"><figcaption>Hybrid connectivity: routing, secure access, workloads and governance across enterprise boundaries.</figcaption></figure><button type="button" class="cloud-open">View Full Size</button></div>
+<div class="cloud-panel" role="tabpanel" id="cp1" aria-labelledby="ct1" hidden><figure><img src="{{ '/assets/cloud-azure-architecture.webp' | relative_url }}" alt="Conceptual Microsoft Azure enterprise architecture with networking, compute, identity, security, data and monitoring." width="2048" height="1152" loading="lazy"><figcaption>Microsoft Azure: platform architecture, identity, security and operations.</figcaption></figure><button type="button" class="cloud-open">View Full Size</button></div>
+<div class="cloud-panel" role="tabpanel" id="cp2" aria-labelledby="ct2" hidden><figure><img src="{{ '/assets/cloud-gcp-architecture.webp' | relative_url }}" alt="Conceptual Google Cloud enterprise architecture with VPC networking, workloads, data services, IAM and observability." width="2048" height="1152" loading="lazy"><figcaption>Google Cloud: networking, workload services, data and governance.</figcaption></figure><button type="button" class="cloud-open">View Full Size</button></div>
+<div class="cloud-panel" role="tabpanel" id="cp3" aria-labelledby="ct3" hidden><figure><img src="{{ '/assets/cloud-multicloud-architecture.webp' | relative_url }}" alt="Conceptual hybrid multi-cloud architecture connecting on-premises networks, Microsoft Azure and Google Cloud with shared governance." width="2048" height="1152" loading="lazy"><figcaption>Hybrid and multi-cloud: secure interconnection and consistent architectural controls.</figcaption></figure><button type="button" class="cloud-open">View Full Size</button></div>
+</div></section>
+<section class="cloud-section"><div class="cloud-wrap"><p class="eyebrow">Engagement approach</p><h2>Assess → Consider → Transform</h2><div class="cloud-steps"><div class="cloud-step"><strong>01 / ASSESS</strong><h3>Understand the environment</h3><p>Review workloads, connectivity, identity, security boundaries, dependencies and operational constraints.</p></div><div class="cloud-step"><strong>02 / CONSIDER</strong><h3>Evaluate architecture options</h3><p>Compare platform and hybrid design choices against resilience, governance, cost, security and maintainability.</p></div><div class="cloud-step"><strong>03 / TRANSFORM</strong><h3>Plan the target state</h3><p>Define architecture recommendations, migration phases, implementation dependencies and handover guidance.</p></div></div><div class="cloud-outputs"><h3>Potential engagement outputs</h3><p>Depending on scope: current-state assessments, hybrid connectivity options, cloud network and security architecture diagrams, target-state recommendations, HLDs/LLDs, migration roadmaps and governance guidance.</p></div></div></section>
+<div class="cloud-dialog" role="dialog" aria-modal="true" aria-label="Cloud architecture diagram viewer" id="cloud-dialog" hidden><div class="cloud-tools"><button type="button" id="cloud-zoom">Zoom In</button><button type="button" id="cloud-close">Close</button></div><div class="cloud-scroll"><img class="cloud-full" id="cloud-full" alt="Expanded cloud architecture diagram"></div></div>
+</div>
+<section class="section cta-section"><div class="wrap cta-inner"><div><h2>Need to connect cloud strategy to the existing environment?</h2><p>Discuss your workloads, connectivity, security and governance requirements with ARJTECH.</p></div><a class="button button-light" href="{{ '/contact/?practice=cloud' | relative_url }}">Book a Cloud Consult</a></div></section>
+<script>
+(function(){'use strict';
+const root=document.querySelector('.cloud-v2');if(!root)return;
+const tabs=[...root.querySelectorAll('.cloud-tab')],panels=[...root.querySelectorAll('.cloud-panel')];
+function select(i,focus){tabs.forEach((t,n)=>{const on=n===i;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;panels[n].hidden=!on});if(focus)tabs[i].focus()}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i,false));t.addEventListener('keydown',e=>{let n=i;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();select(n,true)})});
+const dialog=root.querySelector('#cloud-dialog'),full=root.querySelector('#cloud-full'),close=root.querySelector('#cloud-close'),zoom=root.querySelector('#cloud-zoom');let previous=null,oldOverflow='';
+function setZoom(on){full.classList.toggle('zoomed',on);zoom.textContent=on?'Fit to Screen':'Zoom In'}
+function hide(){dialog.hidden=true;full.removeAttribute('src');document.body.style.overflow=oldOverflow;setZoom(false);if(previous&&previous.focus)previous.focus()}
+root.querySelectorAll('.cloud-open').forEach(b=>b.addEventListener('click',()=>{const img=b.parentElement.querySelector('img');previous=document.activeElement;oldOverflow=document.body.style.overflow;full.src=img.currentSrc||img.src;full.alt=img.alt;dialog.hidden=false;document.body.style.overflow='hidden';setZoom(false);close.focus()}));
+close.addEventListener('click',hide);zoom.addEventListener('click',()=>setZoom(!full.classList.contains('zoomed')));
+dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){hide();return}if(e.key==='Tab'){const items=[zoom,close];const i=items.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();close.focus()}else if(!e.shiftKey&&i===1){e.preventDefault();zoom.focus()}}});
+})();
+</script>

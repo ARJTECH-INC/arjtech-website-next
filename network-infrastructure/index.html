@@ -9,85 +9,294 @@ proof_block_required: true
 ---
 
 <style>
-/* =========================================
-   NETWORK ARCHITECTURE PAGE STYLING
-   Scoped to this page only
-   ========================================= */
+/* ==========================================
+   ARJTECH NETWORK ARCHITECTURE V2
+   Page-specific styling
+   ========================================== */
 
-.network-diagram {
-  padding-top: 40px;
-  padding-bottom: 40px;
+.network-v2 {
+  --network-blue: #0878b9;
+  --network-navy: #0b2239;
+  --network-muted: #526477;
+  --network-border: #dce5ee;
+  --network-surface: #f3f7fb;
 }
 
-.network-diagram .wrap {
-  width: 100%;
+.network-v2 .network-container {
+  width: min(100% - 40px, 1120px);
+  margin-inline: auto;
 }
 
-.network-diagram-intro {
-  max-width: 980px;
-  margin-bottom: 24px;
+.network-v2 .network-section {
+  padding: 42px 0;
 }
 
-.network-diagram-figure {
+.network-v2 .network-section + .network-section {
+  border-top: 1px solid #e5edf4;
+}
+
+.network-v2 h2 {
+  margin: 0 0 16px;
+  line-height: 1.2;
+}
+
+.network-v2 h3 {
+  margin: 0 0 8px;
+}
+
+.network-v2 p {
+  line-height: 1.65;
+}
+
+.network-v2 .network-intro {
+  max-width: 900px;
+  margin-bottom: 28px;
+}
+
+/* Capability layout */
+
+.network-v2 .network-capabilities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 52px;
+  row-gap: 28px;
+}
+
+.network-v2 .network-capability {
+  min-width: 0;
+}
+
+.network-v2 .network-capability h3 {
+  color: var(--network-navy);
+  font-size: 1.15rem;
+}
+
+.network-v2 .network-capability p {
   margin: 0;
-  width: 100%;
+  color: var(--network-muted);
 }
 
-.network-diagram-figure img {
+/* Architecture viewer */
+
+.network-v2 .network-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.network-v2 .network-tab {
+  appearance: none;
+  border: 1px solid var(--network-border);
+  background: #fff;
+  color: var(--network-navy);
+  padding: 12px 20px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.network-v2 .network-tab[aria-selected="true"] {
+  background: var(--network-blue);
+  border-color: var(--network-blue);
+  color: #fff;
+}
+
+.network-v2 .network-tab:focus-visible,
+.network-v2 .network-view-button:focus-visible,
+.network-v2 .network-close:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 3px;
+}
+
+.network-v2 .network-panel[hidden] {
+  display: none;
+}
+
+.network-v2 .network-figure {
+  margin: 0;
+}
+
+.network-v2 .network-figure img {
+  display: block;
+  width: 100%;
+  max-height: 470px;
+  object-fit: contain;
+  object-position: center;
+  border: 1px solid var(--network-border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.network-v2 .network-caption {
+  margin-top: 12px;
+  color: var(--network-muted);
+  font-size: 0.9rem;
+}
+
+.network-v2 .network-view-button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 18px;
+  border: 1px solid var(--network-blue);
+  border-radius: 7px;
+  background: #fff;
+  color: #075b8c;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.network-v2 .network-view-button:hover {
+  background: #eaf5fc;
+}
+
+/* Approach */
+
+.network-v2 .network-approach {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.network-v2 .network-step {
+  position: relative;
+}
+
+.network-v2 .network-step-number {
+  display: block;
+  color: var(--network-blue);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.network-v2 .network-step p {
+  margin: 0;
+  color: var(--network-muted);
+}
+
+/* Deliverables */
+
+.network-v2 .network-deliverables {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--network-border);
+}
+
+.network-v2 .network-deliverables p {
+  max-width: 950px;
+}
+
+/* Full-size image viewer */
+
+.network-v2 .network-modal[hidden] {
+  display: none;
+}
+
+.network-v2 .network-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(5, 18, 32, 0.96);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.network-v2 .network-modal-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+
+.network-v2 .network-modal-toolbar button {
+  border: 1px solid #64748b;
+  border-radius: 6px;
+  background: #fff;
+  color: #0b2239;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.network-v2 .network-modal-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.network-v2 .network-modal-image {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid #dce5ee;
-  border-radius: 12px;
+  max-width: none;
+  margin: auto;
+  transform-origin: center;
 }
 
-.network-diagram-figure figcaption {
-  margin-top: 12px;
-  color: #64748b;
-  font-size: 0.9rem;
-  line-height: 1.5;
+.network-v2 .network-modal-image.is-zoomed {
+  width: 180%;
+  margin: 0;
 }
 
-.network-diagram-description {
-  max-width: 1000px;
-  margin-top: 24px;
-}
-
-.network-diagram-description p {
-  margin-bottom: 14px;
-}
-
-/* Responsive layout */
+/* Responsive */
 
 @media (max-width: 768px) {
 
-  .network-diagram {
-    padding-top: 28px;
-    padding-bottom: 28px;
+  .network-v2 .network-container {
+    width: min(100% - 32px, 1120px);
   }
 
-  .network-diagram-intro {
-    margin-bottom: 20px;
+  .network-v2 .network-section {
+    padding: 30px 0;
   }
 
-  .network-diagram-figure img {
-    border-radius: 8px;
+  .network-v2 .network-capabilities,
+  .network-v2 .network-approach {
+    grid-template-columns: 1fr;
+    gap: 22px;
   }
 
-  .network-diagram-figure figcaption {
-    font-size: 0.85rem;
+  .network-v2 .network-tabs {
+    flex-direction: column;
   }
 
+  .network-v2 .network-tab {
+    width: 100%;
+    text-align: left;
+  }
+
+  .network-v2 .network-figure img {
+    max-height: 330px;
+  }
+
+  .network-v2 .network-modal {
+    padding: 10px;
+  }
+
+  .network-v2 .network-modal-image.is-zoomed {
+    width: 250%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .network-v2 * {
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 
 
-<!-- =========================================
-     HERO
-     ========================================= -->
+<!-- HERO: EXISTING SEO H1 PRESERVED -->
 
 <header class="page-hero">
-
   <div class="wrap narrow">
 
     <p class="eyebrow">Advisory &amp; Infrastructure</p>
@@ -104,7 +313,6 @@ proof_block_required: true
     </p>
 
     <div class="actions">
-
       <a
         class="button"
         href="{{ '/contact/?practice=network' | relative_url }}">
@@ -114,529 +322,305 @@ proof_block_required: true
       <a class="text-link" href="#network-capabilities">
         View capabilities ↓
       </a>
-
     </div>
 
   </div>
-
 </header>
 
 
-<!-- =========================================
-     CUSTOMER CHALLENGES
-     ========================================= -->
+<main class="network-v2">
 
-<section
-  class="section"
-  style="padding-top:40px;padding-bottom:40px">
+  <!-- SECTION 1: CAPABILITIES -->
 
-  <div class="wrap">
+  <section
+    id="network-capabilities"
+    class="network-section">
 
-    <p class="eyebrow">Customer challenges</p>
+    <div class="network-container">
 
-    <h2>
-      Modern networks must support change
-      without compromising resilience.
-    </h2>
+      <p class="eyebrow">What We Help You Solve</p>
 
-    <p>
-      Enterprise networks must support changing application
-      demands without losing visibility, resilience or
-      operational control. Legacy WAN connectivity,
-      inconsistent routing policy, fragmented campus
-      networks and complex datacenter fabrics can make
-      modernization difficult.
-    </p>
+      <h2>Enterprise Network Architecture &amp; Modernization</h2>
 
-    <p>
-      ARJTECH helps organizations understand current-state
-      constraints and plan network architecture that balances
-      availability, security, performance, manageability
-      and migration risk.
-    </p>
-
-  </div>
-
-</section>
-
-
-<!-- =========================================
-     NETWORK CAPABILITIES
-     ========================================= -->
-
-<section
-  id="network-capabilities"
-  class="section soft"
-  style="padding-top:40px;padding-bottom:40px">
-
-  <div class="wrap">
-
-    <p class="eyebrow">Capabilities</p>
-
-    <div class="section-heading">
-
-      <h2>Architecture across the network lifecycle.</h2>
-
-      <p>
-        From target-state design through migration and
-        operational handoff, the focus stays on resilience,
-        clarity and maintainability.
+      <p class="network-intro">
+        ARJTECH helps organizations assess, design and modernize
+        enterprise networks, connecting business requirements
+        with resilient, secure and operationally practical architecture.
       </p>
 
-    </div>
+      <div class="network-capabilities">
 
-    <div class="grid grid-3">
+        <div class="network-capability">
+          <h3>Campus &amp; Enterprise Networks</h3>
+          <p>
+            Routing, switching, wireless, access controls
+            and resilient network design.
+          </p>
+        </div>
 
-      <article class="card">
-        <h3>Enterprise Networking</h3>
-        <p>
-          Routing, switching, campus architecture, addressing,
-          resilience and standards for complex environments.
-        </p>
-      </article>
+        <div class="network-capability">
+          <h3>WAN &amp; SD-WAN</h3>
+          <p>
+            Branch connectivity, routing resilience,
+            transport diversity and secure WAN modernization.
+          </p>
+        </div>
 
-      <article class="card">
-        <h3>Datacenter Networking</h3>
-        <p>
-          Datacenter fabric architecture, segmentation,
-          application connectivity and modernization planning.
-        </p>
-      </article>
+        <div class="network-capability">
+          <h3>Datacenter Architecture</h3>
+          <p>
+            Spine-leaf fabrics, network virtualization,
+            segmentation and modernization planning.
+          </p>
+        </div>
 
-      <article class="card">
-        <h3>Secure WAN</h3>
-        <p>
-          WAN topology, routing, carrier diversity,
-          internet edge and resilient site connectivity.
-        </p>
-      </article>
+        <div class="network-capability">
+          <h3>Hybrid Cloud Connectivity</h3>
+          <p>
+            Secure connectivity between enterprise networks,
+            datacenters and cloud platforms.
+          </p>
+        </div>
 
-      <article class="card">
-        <h3>Wireless &amp; Access</h3>
-        <p>
-          Wireless architecture, secure access and
-          network access-control integration.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Hybrid Cloud Connectivity</h3>
-        <p>
-          Connectivity architecture between enterprise
-          networks, datacenters and cloud platforms.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Modernization &amp; Transition</h3>
-        <p>
-          Current-state assessment, target-state architecture,
-          migration sequencing, runbooks and rollback considerations.
-        </p>
-      </article>
+      </div>
 
     </div>
+  </section>
 
-  </div>
 
-</section>
+  <!-- SECTION 2: INTERACTIVE ARCHITECTURE VIEWER -->
 
+  <section
+    class="network-section"
+    aria-labelledby="network-architecture-heading">
 
-<!-- =========================================
-     IMAGE 1
-     ENTERPRISE NETWORK FABRIC
-     ========================================= -->
+    <div class="network-container">
 
-<section class="section network-diagram">
+      <p class="eyebrow">Architecture in Practice</p>
 
-  <div class="wrap">
-
-    <p class="eyebrow">Illustrative Network Architecture</p>
-
-    <h2>
-      Enterprise SD-WAN and Datacenter Network Fabric
-    </h2>
-
-    <p class="network-diagram-intro">
-      Modern enterprise networks bring together campus
-      connectivity, branch networks, WAN transport,
-      datacenter fabrics and virtual networking platforms.
-
-      An effective architecture considers how these
-      components interact to support application
-      availability, security, scalability and operations.
-    </p>
-
-    <figure class="network-diagram-figure">
-
-      <img
-        src="{{ '/assets/network-fabric-architecture.webp' | relative_url }}"
-        alt="Illustrative enterprise network architecture showing campus and branch connectivity, SD-WAN transport, datacenter spine-leaf fabric, network overlays and virtualized infrastructure."
-        width="2048"
-        height="1152"
-        loading="lazy"
-        decoding="async">
-
-      <figcaption>
-        Illustrative enterprise network architecture showing
-        campus, WAN, datacenter and virtualization layers.
-        Technologies shown represent architectural options,
-        not a specific customer deployment.
-      </figcaption>
-
-    </figure>
-
-    <div class="network-diagram-description">
-
-      <p>
-        ARJTECH helps organizations evaluate network architecture
-        options across routing, switching, WAN connectivity,
-        datacenter fabrics and network virtualization.
-      </p>
-
-      <p>
-        Recommendations consider existing infrastructure,
-        application dependencies, operational capabilities,
-        resilience requirements and modernization objectives.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================================
-     NETWORK ARCHITECTURE SERVICES
-     ========================================= -->
-
-<section
-  class="section soft"
-  style="padding-top:40px;padding-bottom:40px">
-
-  <div class="wrap">
-
-    <p class="eyebrow">Network architecture services</p>
-
-    <h2>
-      Integrated design across campus,
-      WAN, datacenter and cloud.
-    </h2>
-
-    <p>
-      Network architecture engagements can address campus
-      and wireless design, branch and WAN connectivity,
-      datacenter fabric modernization, routing policy,
-      network segmentation and hybrid-cloud interconnection.
-      Design choices are evaluated against business-critical
-      applications, operational ownership, existing technology
-      and budget rather than a preferred platform.
-    </p>
-
-    <div class="grid grid-2">
-
-      <article class="card">
-
-        <h3>Campus, branch and WAN</h3>
-
-        <p>
-          Wired and wireless architecture, network access
-          and resilient edge connectivity. SD-WAN and WAN
-          planning considers transport diversity,
-          application-aware paths, cloud on-ramps,
-          security integration and migration options.
-        </p>
-
-      </article>
-
-      <article class="card">
-
-        <h3>Routing, BGP and resilience</h3>
-
-        <p>
-          Routing policy, path selection, failure-domain design,
-          failover behaviour, control-plane considerations
-          and forwarding validation, with customer-approved
-          change and rollback controls.
-        </p>
-
-      </article>
-
-      <article class="card">
-
-        <h3>Datacenter fabric architecture</h3>
-
-        <p>
-          Spine-leaf and overlay design options,
-          segmentation, tenant boundaries,
-          application connectivity and phased
-          migration sequencing.
-        </p>
-
-      </article>
-
-      <article class="card">
-
-        <h3>Hybrid network connectivity</h3>
-
-        <p>
-          Routing, encryption, security boundaries
-          and resilient connectivity between on-premises
-          networks and cloud platforms.
-        </p>
-
-      </article>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================================
-     IMAGE 2
-     SD-WAN AND DMVPN HYBRID ARCHITECTURE
-     ========================================= -->
-
-<section class="section network-diagram">
-
-  <div class="wrap">
-
-    <p class="eyebrow">WAN Modernization</p>
-
-    <h2>
-      SD-WAN, DMVPN and Hybrid Connectivity
-    </h2>
-
-    <p class="network-diagram-intro">
-      Modern WAN architecture must support reliable
-      connectivity between branch locations,
-      datacenters, cloud environments and remote users.
-
-      Organizations may combine traditional WAN
-      connectivity with software-defined networking,
-      encrypted overlays and cloud security services
-      to meet evolving requirements.
-    </p>
-
-    <figure class="network-diagram-figure">
-
-      <img
-        src="{{ '/assets/sdwan-dmvpn-architecture.webp' | relative_url }}"
-        alt="Illustrative SD-WAN and DMVPN hybrid architecture showing branch routers, internet and MPLS transports, encrypted tunnels, cloud security integration and Azure hybrid connectivity."
-        width="2048"
-        height="1152"
-        loading="lazy"
-        decoding="async">
-
-      <figcaption>
-        Illustrative SD-WAN and DMVPN architecture showing
-        transport diversity, encrypted overlays,
-        routing and cloud connectivity considerations.
-      </figcaption>
-
-    </figure>
-
-    <div class="network-diagram-description">
-
-      <p>
-        ARJTECH helps organizations evaluate WAN modernization
-        strategies that consider application performance,
-        routing resilience, transport diversity,
-        secure connectivity and operational requirements.
-      </p>
-
-      <p>
-        Architecture recommendations may include SD-WAN,
-        traditional routing, encrypted overlays,
-        cloud connectivity and phased migration approaches
-        based on the customer's existing environment
-        and modernization objectives.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================================
-     MODERNIZATION
-     ========================================= -->
-
-<section
-  class="section soft"
-  style="padding-top:40px;padding-bottom:40px">
-
-  <div class="wrap split">
-
-    <div>
-
-      <p class="eyebrow">Modernization</p>
-
-      <h2>
-        Change the architecture without losing sight
-        of the operating environment.
+      <h2 id="network-architecture-heading">
+        Explore Network Architecture
       </h2>
 
-      <p>
-        ARJTECH considers routing dependencies, redundancy,
-        security boundaries, change windows and operational
-        handoff as part of the architecture rather than afterthoughts.
+      <p class="network-intro">
+        Explore two illustrative architecture models showing
+        how enterprise networking, WAN modernization,
+        datacenter fabrics and hybrid connectivity
+        can work together.
       </p>
 
-      <p>
-        A WAN modernization decision starts with application
-        needs, site criticality, existing transport,
-        resilience requirements and the organization's
-        ability to operate the future environment.
-      </p>
+      <div
+        class="network-tabs"
+        role="tablist"
+        aria-label="Network architecture diagrams">
+
+        <button
+          type="button"
+          class="network-tab"
+          id="network-tab-fabric"
+          role="tab"
+          aria-selected="true"
+          aria-controls="network-panel-fabric"
+          tabindex="0">
+          Enterprise Network Fabric
+        </button>
+
+        <button
+          type="button"
+          class="network-tab"
+          id="network-tab-sdwan"
+          role="tab"
+          aria-selected="false"
+          aria-controls="network-panel-sdwan"
+          tabindex="-1">
+          SD-WAN &amp; Hybrid Connectivity
+        </button>
+
+      </div>
+
+
+      <!-- DIAGRAM 1 -->
+
+      <div
+        id="network-panel-fabric"
+        class="network-panel"
+        role="tabpanel"
+        aria-labelledby="network-tab-fabric">
+
+        <figure class="network-figure">
+
+          <img
+            src="{{ '/assets/network-fabric-architecture.webp' | relative_url }}"
+            alt="Illustrative enterprise network fabric showing campus networks, SD-WAN connectivity, datacenter spine-leaf architecture and network virtualization."
+            width="2048"
+            height="1152"
+            loading="lazy"
+            decoding="async">
+
+          <figcaption class="network-caption">
+            Enterprise network architecture illustrating campus,
+            WAN, datacenter and virtualization layers.
+            Technologies shown are conceptual options,
+            not a customer deployment.
+          </figcaption>
+
+        </figure>
+
+        <button
+          type="button"
+          class="network-view-button"
+          data-image="{{ '/assets/network-fabric-architecture.webp' | relative_url }}"
+          data-alt="Enterprise network fabric architecture diagram">
+          View Full Size
+        </button>
+
+      </div>
+
+
+      <!-- DIAGRAM 2 -->
+
+      <div
+        id="network-panel-sdwan"
+        class="network-panel"
+        role="tabpanel"
+        aria-labelledby="network-tab-sdwan"
+        hidden>
+
+        <figure class="network-figure">
+
+          <img
+            src="{{ '/assets/sdwan-dmvpn-architecture.webp' | relative_url }}"
+            alt="Illustrative SD-WAN and DMVPN hybrid architecture showing branch routers, encrypted overlays, internet and MPLS transports and Azure connectivity."
+            width="2048"
+            height="1152"
+            loading="lazy"
+            decoding="async">
+
+          <figcaption class="network-caption">
+            Conceptual SD-WAN and DMVPN architecture showing
+            transport diversity, secure overlays,
+            routing and hybrid cloud connectivity.
+          </figcaption>
+
+        </figure>
+
+        <button
+          type="button"
+          class="network-view-button"
+          data-image="{{ '/assets/sdwan-dmvpn-architecture.webp' | relative_url }}"
+          data-alt="SD-WAN and DMVPN hybrid architecture diagram">
+          View Full Size
+        </button>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SECTION 3: APPROACH -->
+
+  <section class="network-section">
+
+    <div class="network-container">
+
+      <p class="eyebrow">How We Work</p>
+
+      <h2>Assess → Consider → Transform</h2>
+
+      <div class="network-approach">
+
+        <div class="network-step">
+          <span class="network-step-number">01 / ASSESS</span>
+          <h3>Understand the environment</h3>
+          <p>
+            Identify business requirements, application dependencies,
+            current architecture and operational constraints.
+          </p>
+        </div>
+
+        <div class="network-step">
+          <span class="network-step-number">02 / CONSIDER</span>
+          <h3>Evaluate the options</h3>
+          <p>
+            Compare design approaches against resilience,
+            security, cost and operational complexity.
+          </p>
+        </div>
+
+        <div class="network-step">
+          <span class="network-step-number">03 / TRANSFORM</span>
+          <h3>Plan the next state</h3>
+          <p>
+            Develop practical architecture recommendations,
+            modernization roadmaps and transition guidance.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="network-deliverables">
+
+        <h3>Typical Engagement Deliverables</h3>
+
+        <p>
+          Depending on scope, engagements may include
+          architecture assessments, target-state diagrams,
+          routing and resilience recommendations,
+          HLDs and LLDs, migration planning
+          and operational transition guidance.
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FULL-SIZE IMAGE VIEWER -->
+
+  <div
+    class="network-modal"
+    id="network-image-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Network architecture diagram viewer"
+    tabindex="-1"
+    hidden>
+
+    <div class="network-modal-toolbar">
+
+      <button
+        type="button"
+        id="network-zoom-button">
+        Zoom In
+      </button>
+
+      <button
+        type="button"
+        class="network-close"
+        id="network-close-button">
+        Close
+      </button>
 
     </div>
 
-    <div class="check-panel">
+    <div class="network-modal-content" id="network-modal-content">
 
-      <h3>Typical outcomes</h3>
-
-      <ul class="check-list">
-        <li>A documented target-state architecture</li>
-        <li>Clear resilience and failure-domain assumptions</li>
-        <li>Migration sequencing and dependency mapping</li>
-        <li>Implementation-ready design artifacts</li>
-        <li>Governance for future changes</li>
-      </ul>
+      <img
+        class="network-modal-image"
+        id="network-modal-image"
+        src="{{ '/assets/network-fabric-architecture.webp' | relative_url }}"
+        alt="Network architecture diagram">
 
     </div>
 
   </div>
 
-</section>
+</main>
 
 
-<!-- =========================================
-     ENGAGEMENT OUTPUTS
-     ========================================= -->
-
-<section
-  class="section"
-  style="padding-top:40px;padding-bottom:40px">
-
-  <div class="wrap">
-
-    <p class="eyebrow">Engagement outputs</p>
-
-    <h2>
-      Practical deliverables aligned with the agreed scope.
-    </h2>
-
-    <p>
-      Depending on customer requirements and engagement scope,
-      deliverables may include current-state assessments,
-      topology and dependency analysis, routing and resilience
-      recommendations, target-state architecture diagrams,
-      high-level and low-level designs, migration plans,
-      validation checkpoints and operational handover guidance.
-    </p>
-
-  </div>
-
-</section>
-
-
-<!-- =========================================
-     ENGAGEMENT APPROACH
-     ========================================= -->
-
-<section
-  class="section soft"
-  style="padding-top:40px;padding-bottom:40px">
-
-  <div class="wrap">
-
-    <p class="eyebrow">Engagement approach</p>
-
-    <h2>
-      Our Approach: Assess, Consider, Transform
-    </h2>
-
-    <div class="grid grid-3">
-
-      <article class="card">
-
-        <h3>Assess</h3>
-
-        <p>
-          Clarify business goals, application dependencies,
-          existing topology, security boundaries,
-          operational constraints and readiness.
-        </p>
-
-      </article>
-
-      <article class="card">
-
-        <h3>Consider</h3>
-
-        <p>
-          Compare architecture patterns and technology
-          options against resilience, security, cost,
-          complexity and customer operating capabilities.
-        </p>
-
-      </article>
-
-      <article class="card">
-
-        <h3>Transform</h3>
-
-        <p>
-          Develop the agreed target state, decisions,
-          implementation roadmap, validation checkpoints
-          and transition documentation.
-        </p>
-
-      </article>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================================
-     WHY ARJTECH
-     ========================================= -->
-
-<section
-  class="section"
-  style="padding-top:40px;padding-bottom:40px">
-
-  <div class="wrap">
-
-    <p class="eyebrow">Why ARJTECH</p>
-
-    <h2>Architecture-led. Practical by design.</h2>
-
-    <p>
-      ARJTECH takes an architecture-led, vendor-aware
-      approach grounded in clear design decisions,
-      operational practicality and customer-specific trade-offs.
-      Recommendations are scoped to the environment rather
-      than represented as a predetermined platform solution.
-    </p>
-
-  </div>
-
-</section>
-
-
-<!-- =========================================
-     CONSULTATION CTA
-     ========================================= -->
+<!-- SECTION 4: CONSULTATION CTA -->
 
 <section class="section cta-section">
 
@@ -649,9 +633,8 @@ proof_block_required: true
       </h2>
 
       <p>
-        Have an architecture or modernization decision ahead?
-        Discuss your environment, constraints and desired outcomes
-        with ARJTECH to identify a practical next step.
+        Discuss your environment, architectural challenges
+        and modernization objectives with ARJTECH.
       </p>
 
     </div>
@@ -665,3 +648,142 @@ proof_block_required: true
   </div>
 
 </section>
+
+
+<!-- PAGE-SPECIFIC INTERACTIONS -->
+
+<script>
+(function () {
+  "use strict";
+
+  const root = document.querySelector(".network-v2");
+
+  if (!root) return;
+
+  const tabs = Array.from(root.querySelectorAll(".network-tab"));
+  const panels = Array.from(root.querySelectorAll(".network-panel"));
+
+  function activateTab(index, moveFocus) {
+    tabs.forEach(function (tab, i) {
+      const active = i === index;
+
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+
+      panels[i].hidden = !active;
+    });
+
+    if (moveFocus) {
+      tabs[index].focus();
+    }
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener("click", function () {
+      activateTab(index, false);
+    });
+
+    tab.addEventListener("keydown", function (event) {
+      let nextIndex = index;
+
+      if (event.key === "ArrowRight") {
+        nextIndex = (index + 1) % tabs.length;
+      } else if (event.key === "ArrowLeft") {
+        nextIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = tabs.length - 1;
+      } else {
+        return;
+      }
+
+      event.preventDefault();
+      activateTab(nextIndex, true);
+    });
+  });
+
+
+  /* Full-size diagram viewer */
+
+  const modal = root.querySelector("#network-image-modal");
+  const modalImage = root.querySelector("#network-modal-image");
+  const modalContent = root.querySelector("#network-modal-content");
+  const closeButton = root.querySelector("#network-close-button");
+  const zoomButton = root.querySelector("#network-zoom-button");
+
+  let previousFocus = null;
+  let zoomed = false;
+
+  function setZoom(value) {
+    zoomed = value;
+
+    modalImage.classList.toggle("is-zoomed", zoomed);
+
+    zoomButton.textContent = zoomed ? "Fit to Screen" : "Zoom In";
+
+    modalContent.scrollTop = 0;
+    modalContent.scrollLeft = 0;
+  }
+
+  function openModal(src, alt) {
+    previousFocus = document.activeElement;
+
+    modalImage.src = src;
+    modalImage.alt = alt;
+
+    modal.hidden = false;
+
+    document.body.style.overflow = "hidden";
+
+    setZoom(false);
+
+    closeButton.focus();
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+
+    document.body.style.overflow = "";
+
+    setZoom(false);
+
+    if (previousFocus && typeof previousFocus.focus === "function") {
+      previousFocus.focus();
+    }
+  }
+
+  root.querySelectorAll(".network-view-button").forEach(function (button) {
+    button.addEventListener("click", function () {
+      openModal(button.dataset.image, button.dataset.alt);
+    });
+  });
+
+  closeButton.addEventListener("click", closeModal);
+
+  zoomButton.addEventListener("click", function () {
+    setZoom(!zoomed);
+  });
+
+  modal.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      closeModal();
+      return;
+    }
+
+    if (event.key === "Tab") {
+      const focusable = [zoomButton, closeButton];
+      const current = focusable.indexOf(document.activeElement);
+
+      if (event.shiftKey && current <= 0) {
+        event.preventDefault();
+        closeButton.focus();
+      } else if (!event.shiftKey && current === focusable.length - 1) {
+        event.preventDefault();
+        zoomButton.focus();
+      }
+    }
+  });
+
+})();
+</script>

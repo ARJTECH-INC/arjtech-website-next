@@ -1,5 +1,7 @@
-url: "https://www.arjtech.ca"
+url: "https://<scrubbed-url-domain>"
 baseurl: ""
 environment: production
 analytics_enabled: false
 search_indexing: true
+include:
+  - _redirects

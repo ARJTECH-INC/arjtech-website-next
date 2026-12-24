@@ -15,20 +15,27 @@ for path in _site/managed-services/security _site/managed-services/network _site
   fi
 done
 
+for retired in _site/managed-services/index.html _site/managed-services/microsoft/index.html; do
+  if [ -f "$retired" ]; then
+    echo "ERROR: Retired managed-service page is still published: $retired"
+    fail=1
+  fi
+done
+
 if grep -RinE "ARJTECH (client|customer).*(Bank of Canada|Rocky View County|CGI)" _site 2>/dev/null; then
   echo "ERROR: Prior professional experience may be represented as ARJTECH client work."
   fail=1
 fi
 
-for required in _site/microsoft/index.html _site/microsoft/microsoft-365/index.html _site/managed-services/microsoft/index.html; do
+for required in _site/microsoft/index.html _site/microsoft/microsoft-365/index.html _site/business-solutions/index.html; do
   if [ ! -f "$required" ]; then
-    echo "ERROR: Required Phase 2 page missing: $required"
+    echo "ERROR: Required active service page missing: $required"
     fail=1
   fi
 done
 
-if grep -RinE "guaranteed savings|guaranteed migration|24[[:space:]]*x[[:space:]]*7 support" _site/microsoft _site/managed-services/microsoft 2>/dev/null; then
-  echo "ERROR: Unsupported Microsoft service claim detected."
+if grep -RinE "guaranteed savings|guaranteed migration|24[[:space:]]*x[[:space:]]*7 support" _site/microsoft _site/business-solutions 2>/dev/null; then
+  echo "ERROR: Unsupported Microsoft or Business Solutions service claim detected."
   fail=1
 fi
 

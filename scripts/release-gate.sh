@@ -20,7 +20,7 @@ required_paths=(
   "cloud/index.html"
   "contact/index.html"
   "cybersecurity/index.html"
-  "managed-services/index.html"
+  "redirect-rules.html"
   "network-infrastructure/index.html"
   "partners/index.html"
   "privacy/index.html"
@@ -30,6 +30,10 @@ required_paths=(
 
 for path in "${required_paths[@]}"; do
   if [[ -e "$path" ]]; then pass "required path exists: $path"; else fail "missing required path: $path"; fi
+done
+
+for retired in "managed-services/index.html" "managed-services/microsoft/index.html"; do
+  if [[ -e "$retired" ]]; then fail "retired page still exists: $retired"; else pass "retired page absent: $retired"; fi
 done
 
 if [[ -e CNAME ]]; then fail "CNAME must not be committed on the release-candidate branch"; else pass "no committed CNAME"; fi

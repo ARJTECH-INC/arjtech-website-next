@@ -3,3 +3,5 @@ baseurl: ""
 environment: production
 analytics_enabled: false
 search_indexing: true
+include:
+  - _redirects

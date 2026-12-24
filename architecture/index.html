@@ -15,18 +15,21 @@ proof_block_required: false
 .arch-v2 h2{margin:0 0 12px;line-height:1.2}
 .arch-v2 h3{margin:0 0 8px}
 .arch-v2 p{line-height:1.6}
-body:has(.arch-v2) .page-hero{padding-top:32px;padding-bottom:28px}
-body:has(.arch-v2) .page-hero .wrap{max-width:1120px}
-body:has(.arch-v2) .page-hero h1{margin-bottom:14px}
-body:has(.arch-v2) .page-hero .lead{margin-bottom:18px}
-/* Advisory hero quick links */
-body:has(.arch-v2) .arch-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:30px;align-items:center}
-body:has(.arch-v2) .arch-hero-copy{min-width:0}
-body:has(.arch-v2) .arch-hero-links{background:#0b4771;border:1px solid #0878b9;border-radius:12px;padding:18px;color:#fff;box-shadow:0 8px 22px rgba(11,34,57,.12)}
-body:has(.arch-v2) .arch-hero-links strong{display:block;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:#d8efff;margin-bottom:12px}
-body:has(.arch-v2) .arch-hero-links a{display:block;padding:11px 12px;border-radius:7px;color:#fff;text-decoration:none;font-weight:600;line-height:1.35}
-body:has(.arch-v2) .arch-hero-links a+a{border-top:1px solid rgba(255,255,255,.2)}
-body:has(.arch-v2) .arch-hero-links a:hover,body:has(.arch-v2) .arch-hero-links a:focus-visible{background:#0878b9;color:#fff;text-decoration:underline;outline:2px solid #fff;outline-offset:2px}
+/* Dark navy hero aligned with the homepage */
+.arch-hero{background:linear-gradient(115deg,#0b2239 0%,#123853 100%);color:#fff;padding:64px 0}
+.arch-hero .wrap{max-width:1120px}
+.arch-hero h1{color:#fff;margin-bottom:14px}
+.arch-hero .lead{color:#fff;margin-bottom:18px}
+.arch-hero .eyebrow{color:#71d3ff}
+.arch-hero .text-link{color:#fff}
+.arch-hero .text-link:hover,.arch-hero .text-link:focus-visible{color:#d7f3ff}
+.arch-hero .arch-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:36px;align-items:center}
+.arch-hero .arch-hero-copy{min-width:0}
+.arch-hero .arch-hero-links{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.23);border-radius:12px;padding:20px;color:#fff}
+.arch-hero .arch-hero-links strong{display:block;font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;color:#71d3ff;margin-bottom:12px}
+.arch-hero .arch-hero-links a{display:block;padding:12px 10px;border-radius:6px;color:#fff;text-decoration:none;font-weight:600;line-height:1.35}
+.arch-hero .arch-hero-links a+a{border-top:1px solid rgba(255,255,255,.18)}
+.arch-hero .arch-hero-links a:hover,.arch-hero .arch-hero-links a:focus-visible{background:rgba(56,189,248,.22);color:#fff;text-decoration:underline;outline:2px solid #fff;outline-offset:2px}
 .arch-v2 .arch-intro{max-width:880px;margin-bottom:16px}
 .arch-v2 .arch-figure-scroll{width:100%;overflow-x:auto;border-radius:12px}
 .arch-v2 .arch-figure{position:relative;width:100%;margin:0;overflow:hidden;border-radius:12px;background:#0b2239}
@@ -44,9 +47,9 @@ body:has(.arch-v2) .arch-hero-links a:hover,body:has(.arch-v2) .arch-hero-links 
 .arch-v2 .arch-steps p{margin:0;color:var(--arch-muted)}
 .arch-v2 .arch-outputs{margin-top:18px;padding-top:14px;border-top:1px solid var(--arch-line)}
 .arch-v2 .arch-outputs p{margin-bottom:0}
-@media(max-width:768px){body:has(.arch-v2) .page-hero{padding-top:24px;padding-bottom:20px}body:has(.arch-v2) .arch-hero-grid{grid-template-columns:1fr;gap:18px}body:has(.arch-v2) .arch-hero-links{width:100%}.arch-v2 .arch-section{padding:20px 0}.arch-v2 .arch-steps{grid-template-columns:1fr;gap:20px}.arch-v2 .arch-figure{width:max(100%,760px)}.arch-v2 .arch-figure img{width:100%;height:auto}.arch-v2 .arch-intro{margin-bottom:14px}}
+@media(max-width:768px){.arch-hero{padding:36px 0}.arch-hero .arch-hero-grid{grid-template-columns:1fr;gap:22px}.arch-hero .arch-hero-links{width:100%}.arch-v2 .arch-section{padding:20px 0}.arch-v2 .arch-steps{grid-template-columns:1fr;gap:20px}.arch-v2 .arch-figure{width:max(100%,760px)}.arch-v2 .arch-figure img{width:100%;height:auto}.arch-v2 .arch-intro{margin-bottom:14px}}
 </style>
-<header class="page-hero"><div class="wrap narrow arch-hero-grid"><div class="arch-hero-copy"><p class="eyebrow">Advisory &amp; Infrastructure</p><h1>Architecture that gives technology decisions structure.</h1><p class="lead">ARJTECH helps organizations define secure, resilient and operable target states across networks, security, datacenters and hybrid cloud.</p><div class="actions"><a class="button" href="{{ '/contact/?practice=architecture' | relative_url }}">Book an Architecture Consult</a><a class="text-link" href="#capabilities">Explore services ↓</a></div></div><nav class="arch-hero-links" aria-label="Architecture service quick links"><strong>Explore architecture services</strong><a href="{{ '/network-infrastructure/' | relative_url }}">Network Architecture</a><a href="{{ '/cybersecurity/' | relative_url }}">Security &amp; Zero Trust</a><a href="{{ '/cloud/' | relative_url }}">Cloud &amp; Hybrid Architecture</a></nav></div></header>
+<header class="hero arch-hero"><div class="wrap arch-hero-grid"><div class="arch-hero-copy"><p class="eyebrow">Advisory &amp; Infrastructure</p><h1>Architecture that gives technology decisions structure.</h1><p class="lead">ARJTECH helps organizations define secure, resilient and operable target states across networks, security, datacenters and hybrid cloud.</p><div class="actions"><a class="button" href="{{ '/contact/?practice=architecture' | relative_url }}">Book an Architecture Consult</a><a class="text-link" href="#capabilities">Explore services ↓</a></div></div><nav class="arch-hero-links" aria-label="Architecture service quick links"><strong>Explore architecture services</strong><a href="{{ '/network-infrastructure/' | relative_url }}">Network Architecture</a><a href="{{ '/cybersecurity/' | relative_url }}">Security &amp; Zero Trust</a><a href="{{ '/cloud/' | relative_url }}">Cloud &amp; Hybrid Architecture</a></nav></div></header>
 <div class="arch-v2">
 <section class="arch-section" id="capabilities"><div class="arch-wrap"><p class="eyebrow">Our Architecture Framework</p><h2>From Complexity to Actionable Architecture.</h2><p class="arch-intro">ARJTECH helps organizations assess their current technology environment, evaluate architecture options and develop practical target-state designs. Explore our capabilities through the interactive architecture framework below.</p><div class="arch-figure-scroll"><figure class="arch-figure"><img src="{{ '/assets/architecture-framework.webp' | relative_url }}" width="2048" height="1152" alt="ARJTECH advisory framework illustrating discovery, network architecture, cybersecurity, cloud, datacenter modernization, governance, documentation and target-state deliverables." loading="eager" decoding="async"><a class="arch-hotspot hs-network" href="{{ '/network-infrastructure/' | relative_url }}" aria-label="Explore Network Architecture"></a><a class="arch-hotspot hs-security" href="{{ '/cybersecurity/' | relative_url }}" aria-label="Explore Cybersecurity and Zero Trust"></a><a class="arch-hotspot hs-cloud" href="{{ '/cloud/' | relative_url }}" aria-label="Explore Cloud and Hybrid Architecture"></a><a class="arch-hotspot hs-datacenter" href="{{ '/network-infrastructure/' | relative_url }}" aria-label="Explore Datacenter and WAN Modernization"></a><a class="arch-hotspot hs-governance" href="#approach" aria-label="Learn about Architecture Governance"></a><a class="arch-hotspot hs-docs" href="#deliverables" aria-label="Learn about Documentation and Transition"></a></figure></div></div></section>
 <section class="arch-section" id="approach"><div class="arch-wrap"><p class="eyebrow">How We Work</p><h2>Assess → Consider → Transform</h2><div class="arch-steps"><div><strong>01 / ASSESS</strong><h3>Understand the environment</h3><p>Clarify business goals, current technology, dependencies, constraints and risks.</p></div><div><strong>02 / CONSIDER</strong><h3>Evaluate the options</h3><p>Compare target-state patterns and trade-offs against resilience, security, cost and operations.</p></div><div><strong>03 / TRANSFORM</strong><h3>Plan the next state</h3><p>Develop architecture decisions, implementation roadmaps and transition guidance.</p></div></div><div class="arch-outputs" id="deliverables"><h3>Practical Architecture Deliverables</h3><p>Depending on scope, engagements may include current-state assessments, architecture decision records, HLDs/LLDs, target-state diagrams, migration sequencing and operational handover documentation.</p></div></div></section>

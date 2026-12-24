@@ -2,4 +2,7 @@ baseurl: "/arjtech-website-next"
 environment: staging
 analytics_enabled: false
 search_indexing: false
-plugins: []
+plugins:
+  - jekyll-sitemap
+include:
+  - _redirects

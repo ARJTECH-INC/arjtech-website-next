@@ -31,6 +31,73 @@ proof_block_required: false
 .arch-v2 .arch-steps p{margin:0;color:var(--arch-muted)}
 .arch-v2 .arch-outputs{margin-top:24px;padding-top:18px;border-top:1px solid var(--arch-line)}
 @media(max-width:768px){.arch-v2 .arch-section{padding:28px 0}.arch-v2 .arch-links,.arch-v2 .arch-steps{grid-template-columns:1fr;gap:20px}.arch-v2 .arch-figure{overflow-x:auto}.arch-v2 .arch-figure img{min-width:760px}.arch-v2 .arch-figure .arch-hotspot{display:none}}
+/* SEO-03: Advisory Architecture V2 compact layout */
+
+/* Reduce hero spacing */
+body:has(.arch-v2) .page-hero {
+  padding-top: 32px;
+  padding-bottom: 28px;
+}
+
+body:has(.arch-v2) .page-hero .wrap {
+  max-width: 1120px;
+}
+
+body:has(.arch-v2) .page-hero h1 {
+  margin-bottom: 14px;
+}
+
+body:has(.arch-v2) .page-hero .lead {
+  margin-bottom: 18px;
+}
+
+/* Reduce spacing between page sections */
+.arch-v2 .arch-section {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+/* Consistent alignment */
+.arch-v2 .arch-wrap {
+  width: min(calc(100% - 36px), 1120px);
+  margin-inline: auto;
+}
+
+/* Reduce framework introduction spacing */
+.arch-v2 .arch-intro {
+  margin-bottom: 16px;
+}
+
+/* Keep the framework aligned */
+.arch-v2 .arch-figure {
+  margin: 0;
+  width: 100%;
+}
+
+/* Reduce service link spacing */
+.arch-v2 .arch-links {
+  margin-top: 16px;
+  gap: 20px;
+}
+
+/* Reduce methodology spacing */
+.arch-v2 .arch-outputs {
+  margin-top: 18px;
+  padding-top: 14px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  body:has(.arch-v2) .page-hero {
+    padding-top: 24px;
+    padding-bottom: 20px;
+  }
+
+  .arch-v2 .arch-section {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+}
 </style>
 <header class="page-hero"><div class="wrap narrow"><p class="eyebrow">Advisory &amp; Infrastructure</p><h1>Architecture that gives technology decisions structure.</h1><p class="lead">ARJTECH helps organizations define secure, resilient and operable target states across networks, security, datacenters and hybrid cloud.</p><div class="actions"><a class="button" href="{{ '/contact/?practice=architecture' | relative_url }}">Book an Architecture Consult</a><a class="text-link" href="#capabilities">Explore services ↓</a></div></div></header>
 <div class="arch-v2">

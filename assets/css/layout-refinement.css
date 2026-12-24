@@ -6,6 +6,15 @@
 .page-hero h1 { max-width: 1050px; font-size: clamp(2.1rem, 3.2vw, 3rem); line-height: 1.13; margin: .15em 0 .4em; text-wrap: balance; }
 .page-hero .lead { max-width: 850px; font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; }
 .page-hero .actions { margin-top: 22px; }
+/* Consistent dark-navy hero on standard corporate service and information pages.
+   Homepage and Advisory use .hero and .arch-hero respectively and remain unchanged. */
+.page-hero { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; }
+.page-hero h1 { color: #fff; }
+.page-hero .lead, .page-hero p:not(.eyebrow) { color: #fff; }
+.page-hero .eyebrow { color: var(--cyan); }
+.page-hero .text-link { color: #fff; }
+.page-hero .text-link:hover, .page-hero .text-link:focus-visible { color: #d7f3ff; text-decoration: underline; }
+.page-hero a:not(.button):focus-visible { outline: 3px solid #fbbf24; outline-offset: 4px; }
 /* The standard section heading should be a single aligned block, not a two-column grid. */
 .section-heading { display: block; margin-bottom: 28px; }
 .section-heading > .eyebrow { margin-bottom: 12px; }

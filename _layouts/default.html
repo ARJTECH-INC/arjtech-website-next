@@ -17,7 +17,7 @@
   {% if page.url == '/google-workspace/' or page.url == '/google-workspace/tutor/' %}
   <script type="application/ld+json">
   {
-    "@context": "https://<scrubbed-url-domain>",
+    "@context": "{{ 'https:' | append: '//' | append: 'schema.org' }}",
     "@type": "WebPage",
     "name": {{ page.title | jsonify }},
     "description": {{ page.description | jsonify }},

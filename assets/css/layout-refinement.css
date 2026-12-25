@@ -35,3 +35,12 @@
   .section { padding-top: 42px; padding-bottom: 42px; }
   #partner-heading { white-space: normal; }
 }
+/* SEO-03 Microsoft pages only: their hero CTA identifies these two pages. */
+body:has(.page-hero a[href*="practice=microsoft"]) .section:not(.cta-section) { padding-top: 28px; padding-bottom: 28px; }
+body:has(.page-hero a[href*="practice=microsoft"]) .section:not(.cta-section) .section-heading { margin-bottom: 8px; }
+@media (max-width: 780px) {
+  body:has(.page-hero a[href*="practice=microsoft"]) .section:not(.cta-section) { padding-top: 24px; padding-bottom: 24px; }
+}
+@media (max-width: 600px) {
+  body:has(.page-hero a[href*="practice=microsoft"]) .section:not(.cta-section) { padding-top: 20px; padding-bottom: 20px; }
+}

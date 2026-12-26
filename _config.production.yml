@@ -1,4 +1,5 @@
-url: "https://<scrubbed-url-domain>"
+url: "<scrubbed-url-domain>
+  .ca"
 baseurl: ""
 environment: production
 analytics_enabled: false

@@ -25,14 +25,6 @@
     });
   }
 
-  const workspaceUrl = ['https:', '', 'workspace.arjtech.ca', ''].join('/');
-  document.querySelectorAll('.external-workspace-link').forEach((link) => {
-    if (!link.href.startsWith('mailto:')) {
-      link.href = workspaceUrl;
-      link.rel = 'noopener noreferrer';
-    }
-  });
-
   const params = new URLSearchParams(window.location.search);
   const practice = params.get('practice');
   if (practice) {

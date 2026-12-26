@@ -6,7 +6,30 @@
   <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   {% unless page.indexable and site.search_indexing %}<meta name="robots" content="noindex, nofollow">{% endunless %}
-  {% if site.environment == "production" %}<link rel="canonical" href="{{ page.url | absolute_url }}">{% endif %}
+  {% assign gw_origin = 'https:' | append: '//' | append: 'www.arjtech.ca' %}
+  {% assign gw_url = page.url | prepend: gw_origin %}
+  {% assign is_google_workspace_page = false %}
+  {% if page.url == '/google-workspace/' or page.url == '/google-workspace/tutor/' %}{% assign is_google_workspace_page = true %}{% endif %}
+  {% if site.environment == "production" %}
+  {% if is_google_workspace_page %}<link rel="canonical" href="{{ gw_url }}">{% else %}<link rel="canonical" href="{{ page.url | absolute_url }}">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARJTECH">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  {% if is_google_workspace_page %}<meta property="og:url" content="{{ gw_url }}">{% else %}<meta property="og:url" content="{{ page.url | absolute_url }}">{% endif %}
+  {% endif %}
+  {% if is_google_workspace_page %}
+  <script type="application/ld+json">
+  {
+    "@context": "{{ 'https:' | append: '//' | append: 'schema.org' }}",
+    "@type": "WebPage",
+    "name": {{ page.title | jsonify }},
+    "description": {{ page.description | jsonify }},
+    "url": {{ gw_url | jsonify }},
+    "inLanguage": "en-CA"
+  }
+  </script>
+  {% endif %}
   <link rel="icon" type="image/png" href="{{ site.logo }}">
   <link rel="apple-touch-icon" href="{{ site.logo }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">

@@ -1,5 +1,3 @@
-url: "<scrubbed-url-domain>
-  .ca"
 baseurl: ""
 environment: production
 analytics_enabled: false
